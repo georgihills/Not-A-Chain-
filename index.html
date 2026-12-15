@@ -217,11 +217,16 @@ $('#radius').addEventListener('change',()=>center&&search(...center));
 
 function locate(){
   if(!navigator.geolocation){status('Location isn’t available here — enter a postcode instead.');return}
-  status('Getting your location…');
-  navigator.geolocation.getCurrentPosition(
-    p=>search(p.coords.latitude,p.coords.longitude),
-    ()=>status('Location blocked or unavailable — enter a postcode instead.'),
-    {enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  status('Getting your location… (tap Allow if asked)');
+  const ok=p=>search(p.coords.latitude,p.coords.longitude);
+  const fail=e=>status(e&&e.code===1
+    ?'<b>Location is blocked.</b> On iPhone: Settings → Privacy &amp; Security → Location Services → Safari Websites → While Using. Then reload this page. Or type a postcode above.'
+    :'<b>Couldn’t get your location.</b> Make sure Location Services is on, and that you opened this page in Safari or Chrome (not inside another app). Or type a postcode above.');
+  // Try a quick, low-accuracy fix first (works indoors), then fall back to GPS.
+  navigator.geolocation.getCurrentPosition(ok,e=>{
+    if(e.code===1)return fail(e);
+    navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:true,timeout:20000,maximumAge:300000});
+  },{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
 }
 $('#locate').addEventListener('click',locate);
 
