@@ -77,22 +77,22 @@ main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
   <section style="overflow:auto">
     <div class="status" id="status">Tap <b>Near me</b> or enter a postcode to start.</div>
     <ul id="list"></ul>
-    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. Chains are detected automatically (brand tags + counting same-name sites within ~20 km), so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
+    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. Chains are detected automatically (brand tags + counting same-name sites within ~15 km), so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
   </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
-const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-const WIDE=20000, MAX_SITES=3;
+const OVERPASS=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const WIDE=15000, MAX_SITES=3;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let hidden=new Set();try{hidden=new Set(JSON.parse(localStorage.getItem('nac-hidden')||'[]'))}catch(e){}
 const saveHidden=()=>{try{localStorage.setItem('nac-hidden',JSON.stringify([...hidden]))}catch(e){}};
 
 const map=L.map('map',{zoomControl:false}).setView([51.5072,-0.1276],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const layer=L.layerGroup().addTo(map);
 let meMarker=null,ring=null,center=null,places=[],filter='all',markers={};
 
@@ -101,10 +101,19 @@ const norm=n=>n.toLowerCase().replace(/\s*[-–(|@].*$/,'').replace(/^the\s+/,''
 const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 
-async function overpass(q){
+// Try each server in turn; a server counts as failed if it errors, times out, or returns an error page instead of data.
+async function overpass(q,kind,ms){
   let err;
   for(const u of OVERPASS){
-    try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok)return r;err=new Error('HTTP '+r.status)}catch(e){err=e}
+    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+    try{
+      const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ac.signal});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const txt=await r.text();
+      if(kind==='json'){const d=JSON.parse(txt);if(d.remark&&/error/i.test(d.remark))throw new Error(d.remark);return d}
+      if(/<html|runtime error/i.test(txt))throw new Error('server error');
+      return txt;
+    }catch(e){err=e}finally{clearTimeout(t)}
   }
   throw err;
 }
@@ -118,14 +127,12 @@ async function search(lat,lon){
   map.fitBounds(ring.getBounds(),{padding:[10,10]});
   status('Finding cafés and restaurants…');$('#list').innerHTML='';layer.clearLayers();
   try{
-    const local=overpass(`[out:json][timeout:25];nwr["amenity"~"^(cafe|restaurant)$"]["name"](around:${R},${lat},${lon});out center tags;`).then(r=>r.json());
-    const wide=overpass(`[out:csv(name;false)][timeout:60];nwr["amenity"~"^(cafe|restaurant|fast_food|pub)$"]["name"](around:${WIDE},${lat},${lon});out tags;`).then(r=>r.text()).catch(()=>null);
-    const data=await local;
+    const data=await overpass(`[out:json][timeout:25];nwr["amenity"~"^(cafe|restaurant)$"]["name"](around:${R},${lat},${lon});out center tags;`,'json',20000);
     let all=data.elements.map(e=>({id:e.type[0]+e.id,name:e.tags.name,type:e.tags.amenity,tags:e.tags,ll:[e.lat??e.center.lat,e.lon??e.center.lon]}));
     all.forEach(p=>p.d=dist(center,p.ll));
     status(`Checking ${all.length} places for chains…`);
     const counts={};
-    const csv=await wide;
+    const csv=await overpass(`[out:csv(name;false)][timeout:40];nwr["amenity"~"^(cafe|restaurant|fast_food|pub)$"]["name"](around:${WIDE},${lat},${lon});out tags;`,'csv',35000).catch(()=>null);
     if(csv)csv.split('\n').forEach(n=>{n=norm(n);if(n)counts[n]=(counts[n]||0)+1});
     else all.forEach(p=>{const n=norm(p.name);counts[n]=(counts[n]||0)+1});
     let chains=0;
