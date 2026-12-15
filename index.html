@@ -132,17 +132,22 @@ async function search(lat,lon){
     all.forEach(p=>p.d=dist(center,p.ll));
     status(`Checking ${all.length} places for chains…`);
     const counts={};
-    const csv=await overpass(`[out:csv(name;false)][timeout:40];nwr["amenity"~"^(cafe|restaurant|fast_food|pub)$"]["name"](around:${WIDE},${lat},${lon});out tags;`,'csv',35000).catch(()=>null);
-    if(csv)csv.split('\n').forEach(n=>{n=norm(n);if(n)counts[n]=(counts[n]||0)+1});
-    else all.forEach(p=>{const n=norm(p.name);counts[n]=(counts[n]||0)+1});
+    // Light wide check: only look up the names found nearby, across a ~15 km box.
+    const rx=[...new Set(all.map(p=>p.name.replace(/\s*[-–(|@].*$/,'').trim()))].map(n=>n.replace(/[.*+?^${}()|[\]\\"]/g,'\\$&')).join('|');
+    const dLat=WIDE/111000,dLon=WIDE/(111000*Math.cos(lat*Math.PI/180));
+    const bb=`${lat-dLat},${lon-dLon},${lat+dLat},${lon+dLon}`;
+    const csv=rx?await overpass(`[out:csv(name;false)][timeout:30][bbox:${bb}];nwr["name"~"^(the )?(${rx})",i]["amenity"~"^(cafe|restaurant|fast_food|pub|bar)$"];out tags;`,'csv',30000).catch(()=>null):'';
+    const wideNames=(csv||all.map(p=>p.name).join('\n')).split('\n').map(norm).filter(Boolean);
+    // A site counts as a branch if its name starts with this place's name (e.g. "Pizza Pilgrims Kings Cross").
+    const branches=n=>{if(counts[n]==null)counts[n]=wideNames.filter(w=>w===n||(n.length>=6&&w.startsWith(n))).length;return counts[n]};
     let chains=0;
     places=all.filter(p=>{
-      const t=p.tags,c=counts[norm(p.name)]||1;
+      const t=p.tags,c=Math.max(1,branches(norm(p.name)));
       const chain=t['brand:wikidata']||t['brand:wikipedia']||c>MAX_SITES;
       if(chain)chains++;
       p.sites=c;return !chain;
     }).sort((a,b)=>a.d-b.d);
-    places.chains=chains;places.wideOk=!!csv;
+    places.chains=chains;places.wideOk=csv!==null;
     render();
   }catch(e){status('Couldn’t reach the map data service. Check your connection and try again.');console.error(e)}
 }
