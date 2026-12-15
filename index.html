@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not A Chain</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find independent coffee shops and restaurants near you. Chains filtered out.">
+<meta name="theme-color" content="#e63b2e">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141211);--ink:light-dark(#151312,#f3efec);--mute:light-dark(#6b6460,#a59d98);--line:light-dark(#ebe6e3,#2c2725);--card:light-dark(#faf8f7,#1d1a19);--red:#e63b2e;--coffee:#7a4a2a;--food:#1f6f5c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select,input{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:12px 16px calc(10px);padding-top:max(12px,env(safe-area-inset-top))}
+h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.5px}
+h1 s{text-decoration-thickness:4px;text-decoration-color:#151312}
+.tag{margin:2px 0 10px;font-size:15px;opacity:.95}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.bar button,.bar select{min-height:44px;border:0;border-radius:22px;padding:0 16px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:var(--red);font-weight:600}
+.bar select option{color:#151312}
+form.where{display:flex;gap:8px;margin-top:8px}
+form.where input{flex:1;min-height:44px;border:0;border-radius:22px;padding:0 16px}
+form.where button{min-height:44px;border:0;border-radius:22px;padding:0 16px;background:#151312;color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #151312;outline-offset:2px}
+</style>
+<header>
+  <h1>Not A <s>Chain</s></h1>
+  <p class="tag">Independent cafés &amp; restaurants near you. 3 sites or fewer.</p>
+  <div class="bar" role="group" aria-label="Filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="cafe" aria-pressed="false">Coffee</button>
+    <button data-f="restaurant" aria-pressed="false">Food</button>
+    <select id="radius" aria-label="Distance">
+      <option value="500">500 m</option>
+      <option value="1000" selected>1 km</option>
+      <option value="2000">2 km</option>
+    </select>
+    <button id="locate" aria-pressed="false">📍 Near me</button>
+  </div>
+  <form class="where" id="where">
+    <input id="q" placeholder="Or type a postcode or area" autocomplete="postal-code" aria-label="Postcode or area">
+    <button>Go</button>
+  </form>
+</header>
+
+<style>
+main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
+#map{background:var(--line)}
+.status{padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.status b{color:var(--ink)}
+#list{list-style:none;margin:0;padding:0 0 env(safe-area-inset-bottom)}
+#list li{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+#list li.on{background:var(--card)}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px}
+.cafe{background:var(--coffee)}.restaurant{background:var(--food)}
+.nm{font-weight:600;font-size:17px}
+.meta{font-size:14px;color:var(--mute)}
+.acts{display:flex;gap:14px;margin-top:6px;font-size:14px;flex-wrap:wrap}
+.acts a,.acts button{color:var(--red);background:none;border:0;padding:0;min-height:32px;cursor:pointer;font-weight:600;text-decoration:none}
+.empty{padding:32px 16px;color:var(--mute);text-align:center}
+.pin{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.me{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 6px rgba(230,59,46,.25)}
+.leaflet-popup-content{font:15px/1.4 Archivo,system-ui,sans-serif}
+</style>
+<main>
+  <div id="map" aria-label="Map"></div>
+  <section style="overflow:auto">
+    <div class="status" id="status">Tap <b>Near me</b> or enter a postcode to start.</div>
+    <ul id="list"></ul>
+    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. Chains are detected automatically (brand tags + counting same-name sites within ~20 km), so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const WIDE=20000, MAX_SITES=3;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let hidden=new Set();try{hidden=new Set(JSON.parse(localStorage.getItem('nac-hidden')||'[]'))}catch(e){}
+const saveHidden=()=>{try{localStorage.setItem('nac-hidden',JSON.stringify([...hidden]))}catch(e){}};
+
+const map=L.map('map',{zoomControl:false}).setView([51.5072,-0.1276],13);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+let meMarker=null,ring=null,center=null,places=[],filter='all',markers={};
+
+const status=t=>$('#status').innerHTML=t;
+const norm=n=>n.toLowerCase().replace(/\s*[-–(|@].*$/,'').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
+const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
+
+async function overpass(q){
+  let err;
+  for(const u of OVERPASS){
+    try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q)});if(r.ok)return r;err=new Error('HTTP '+r.status)}catch(e){err=e}
+  }
+  throw err;
+}
+
+async function search(lat,lon){
+  center=[lat,lon];
+  const R=+$('#radius').value;
+  if(meMarker)meMarker.remove();if(ring)ring.remove();
+  meMarker=L.marker(center,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]})}).addTo(map);
+  ring=L.circle(center,{radius:R,color:'#e63b2e',weight:1,fillOpacity:.04}).addTo(map);
+  map.fitBounds(ring.getBounds(),{padding:[10,10]});
+  status('Finding cafés and restaurants…');$('#list').innerHTML='';layer.clearLayers();
+  try{
+    const local=overpass(`[out:json][timeout:25];nwr["amenity"~"^(cafe|restaurant)$"]["name"](around:${R},${lat},${lon});out center tags;`).then(r=>r.json());
+    const wide=overpass(`[out:csv(name;false)][timeout:60];nwr["amenity"~"^(cafe|restaurant|fast_food|pub)$"]["name"](around:${WIDE},${lat},${lon});out tags;`).then(r=>r.text()).catch(()=>null);
+    const data=await local;
+    let all=data.elements.map(e=>({id:e.type[0]+e.id,name:e.tags.name,type:e.tags.amenity,tags:e.tags,ll:[e.lat??e.center.lat,e.lon??e.center.lon]}));
+    all.forEach(p=>p.d=dist(center,p.ll));
+    status(`Checking ${all.length} places for chains…`);
+    const counts={};
+    const csv=await wide;
+    if(csv)csv.split('\n').forEach(n=>{n=norm(n);if(n)counts[n]=(counts[n]||0)+1});
+    else all.forEach(p=>{const n=norm(p.name);counts[n]=(counts[n]||0)+1});
+    let chains=0;
+    places=all.filter(p=>{
+      const t=p.tags,c=counts[norm(p.name)]||1;
+      const chain=t['brand:wikidata']||t['brand:wikipedia']||c>MAX_SITES;
+      if(chain)chains++;
+      p.sites=c;return !chain;
+    }).sort((a,b)=>a.d-b.d);
+    places.chains=chains;places.wideOk=!!csv;
+    render();
+  }catch(e){status('Couldn’t reach the map data service. Check your connection and try again.');console.error(e)}
+}
+
+function render(){
+  layer.clearLayers();markers={};
+  const show=places.filter(p=>!hidden.has(p.id)&&(filter==='all'||p.type===filter));
+  status(`<b>${show.length} independent</b> ${filter==='cafe'?'cafés':filter==='restaurant'?'restaurants':'places'} · ${places.chains||0} chains hidden${places.wideOk===false?' · <span title="Wide check failed">limited chain check</span>':''}`);
+  show.forEach(p=>{
+    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.type}"></div>`,iconSize:[16,16]})}).addTo(layer);
+    m.bindPopup(`<b>${esc(p.name)}</b><br>${fmt(p.d)} away<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.ll[0].toFixed(5)+','+p.ll[1].toFixed(5))}" target="_blank" rel="noopener">Reviews &amp; photos</a>`);
+    m.on('click',()=>focus(p.id,false));
+    markers[p.id]=m;
+  });
+  $('#list').innerHTML=show.length?show.map(p=>{
+    const t=p.tags,bits=[p.type==='cafe'?'Café':'Restaurant',t.cuisine&&t.cuisine.replace(/[_;]/g,' '),fmt(p.d)].filter(Boolean).map(esc).join(' · ');
+    const web=t.website||t['contact:website'];
+    const where=[t['addr:street'],t['addr:postcode']||t['addr:city']].filter(Boolean).join(' ');
+    const gq=encodeURIComponent(p.name+' '+(where||`${p.ll[0].toFixed(5)},${p.ll[1].toFixed(5)}`));
+    const tq=encodeURIComponent(p.name+' '+(t['addr:postcode']||t['addr:city']||'London'));
+    return `<li data-id="${esc(p.id)}"><span class="dot ${esc(p.type)}"></span><div>
+      <div class="nm">${esc(p.name)}</div><div class="meta">${bits}</div>
+      ${t.opening_hours?`<div class="meta">${esc(t.opening_hours)}</div>`:''}
+      <div class="acts"><a href="https://www.google.com/maps/dir/?api=1&destination=${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">Directions</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">Google reviews</a>
+      <a href="https://www.tripadvisor.co.uk/Search?q=${tq}" target="_blank" rel="noopener">Tripadvisor</a>
+      ${web&&/^https?:/.test(web)?`<a href="${esc(web)}" target="_blank" rel="noopener">Website</a>`:''}
+      <button data-hide="${esc(p.id)}">Hide, it’s a chain</button></div></div></li>`}).join('')
+    :'<li class="empty">No independents found here. Try a bigger distance.</li>';
+}
+
+function focus(id,pan=true){
+  document.querySelectorAll('#list li').forEach(li=>li.classList.toggle('on',li.dataset.id===id));
+  const m=markers[id];if(!m)return;
+  if(pan){map.setView(m.getLatLng(),Math.max(map.getZoom(),16));m.openPopup()}
+  else document.querySelector(`#list li[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+$('#list').addEventListener('click',e=>{
+  const h=e.target.closest('[data-hide]');
+  if(h){hidden.add(h.dataset.hide);saveHidden();render();return}
+  if(e.target.closest('a'))return;
+  const li=e.target.closest('li[data-id]');if(li)focus(li.dataset.id);
+});
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+}));
+$('#radius').addEventListener('change',()=>center&&search(...center));
+
+function locate(){
+  if(!navigator.geolocation){status('Location isn’t available here — enter a postcode instead.');return}
+  status('Getting your location…');
+  navigator.geolocation.getCurrentPosition(
+    p=>search(p.coords.latitude,p.coords.longitude),
+    ()=>status('Location blocked or unavailable — enter a postcode instead.'),
+    {enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+$('#locate').addEventListener('click',locate);
+
+$('#where').addEventListener('submit',async e=>{
+  e.preventDefault();const q=$('#q').value.trim();if(!q)return;
+  status('Looking up “'+esc(q)+'”…');
+  try{
+    const pc=q.replace(/\s+/g,'');
+    if(/^[a-z]{1,2}\d[a-z\d]?\d[a-z]{2}$/i.test(pc)){
+      const r=await (await fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(pc))).json();
+      if(r.result)return search(r.result.latitude,r.result.longitude);
+    }
+    const r=await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=gb&q='+encodeURIComponent(q))).json();
+    if(r[0])return search(+r[0].lat,+r[0].lon);
+    status('Couldn’t find that place. Try a full postcode.');
+  }catch(err){status('Lookup failed. Check your connection.')}
+});
+
+try{navigator.permissions?.query({name:'geolocation'}).then(s=>{if(s.state==='granted')locate()})}catch(e){}
+}
+</script>
+</body>
+</html>
