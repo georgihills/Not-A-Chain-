@@ -77,7 +77,7 @@ main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
   <section style="overflow:auto">
     <div class="status" id="status">Tap <b>Near me</b> or enter a postcode to start.</div>
     <ul id="list"></ul>
-    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. Chains are detected automatically (brand tags + counting same-name sites within ~15 km), so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
+    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. Chains are detected automatically (brand tags, a list of known chains, and counting same-name sites across London), so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
   </section>
 </main>
 
@@ -121,6 +121,12 @@ async function overpass(q,kind,ms,servers=OVERPASS){
   throw err;
 }
 
+// London data stored with the app (refreshed weekly by GitHub Actions). Outside London, the live servers are used.
+let dataP=null;
+const loadData=()=>dataP||(dataP=fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
+const inBox=(bb,lat,lon)=>{const [s,w,n,e]=bb.split(',').map(Number);return lat>=s&&lat<=n&&lon>=w&&lon<=e};
+loadData();
+
 async function search(lat,lon){
   center=[lat,lon];
   const R=+$('#radius').value;
@@ -130,6 +136,15 @@ async function search(lat,lon){
   map.fitBounds(ring.getBounds(),{padding:[10,10]});
   status('Finding cafés and restaurants…');$('#list').innerHTML='';layer.clearLayers();
   try{
+    const ds=await loadData();
+    if(ds&&inBox(ds.bbox,lat,lon)){
+      const all=ds.places.map(q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:q.c,brand:q.b,
+        tags:{cuisine:q.u,opening_hours:q.h,website:q.w,'addr:street':q.s,'addr:postcode':q.p,'addr:city':q.z}}))
+        .map(p=>(p.d=dist(center,p.ll),p)).filter(p=>p.d<=R);
+      let chains=0;
+      places=all.filter(p=>{const chain=p.brand||isKnownChain(norm(p.name))||p.c>MAX_SITES;if(chain)chains++;return !chain}).sort((a,b)=>a.d-b.d);
+      places.chains=chains;render();return;
+    }
     const data=await overpass(`[out:json][timeout:25];nwr["amenity"~"^(cafe|restaurant)$"]["name"](around:${R},${lat},${lon});out center tags;`,'json',20000);
     let all=data.elements.map(e=>({id:e.type[0]+e.id,name:e.tags.name,type:e.tags.amenity,tags:e.tags,ll:[e.lat??e.center.lat,e.lon??e.center.lon]}));
     all.forEach(p=>p.d=dist(center,p.ll));
