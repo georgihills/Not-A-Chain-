@@ -86,6 +86,9 @@ main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
 {
 const OVERPASS=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const WIDE=15000, MAX_SITES=3;
+// Known UK multi-site chains (more than 3 sites) that OpenStreetMap often doesn't tag as brands.
+const KNOWN_CHAINS=`pizza pilgrims|franco manca|honest burgers|gails|gail's bakery|joe & the juice|black sheep coffee|caffe nero|caffè nero|costa|starbucks|pret|pret a manger|leon|itsu|wasabi|wagamama|nandos|nando's|pizza express|pizzaexpress|zizzi|ask italian|prezzo|bella italia|cote|côte|dishoom|flat iron|patty & bun|byron|five guys|gbk|gourmet burger kitchen|bills|bill's|carluccio's|the breakfast club|megan's|farmer j|tortilla|chipotle|wahaca|yo sushi|yo! sushi|hare & tortoise|rosa's thai|busaba|giraffe|homeslice|rudy's|mildreds|bone daddies|shake shack|wingstop|popeyes|german doner kebab|burger king|mcdonald's|kfc|subway|greggs|eat|paul|ole & steen|ole and steen|grind|department of coffee and social affairs|watch house|knoops|blank street|coffee island|puccino's|harris + hoole|soho coffee|boston tea party|caffe concerto|côte brasserie|cote brasserie|the real greek|turtle bay|las iguanas|tgi fridays|frankie & benny's|harvester|toby carvery|côte brasserie|bao|kricket|hoppers|pizza union|crosstown|el pastor|gaucho|hawksmoor|blacklock|polpo|pho|banh mi bay|tossed|abokado|chop'd|vital ingredient|benugo|gordon ramsay street pizza|côte|las iguanas|cosy club|loungers|wildwood|côte|caffè concerto|patisserie valerie|le pain quotidien|bread ahead|crussh|redemption roasters|gentlemen baristas|the gentlemen baristas|notes|workshop coffee|origin coffee|taylor st baristas|beany green|daisy green|farmer j|mowgli|bundobust`.split('|');
+const isKnownChain=n=>KNOWN_CHAINS.some(c=>{const k=norm(c);return n===k||(k.length>=6&&n.startsWith(k))});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let hidden=new Set();try{hidden=new Set(JSON.parse(localStorage.getItem('nac-hidden')||'[]'))}catch(e){}
@@ -102,9 +105,9 @@ const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*
 const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 
 // Try each server in turn; a server counts as failed if it errors, times out, or returns an error page instead of data.
-async function overpass(q,kind,ms){
+async function overpass(q,kind,ms,servers=OVERPASS){
   let err;
-  for(const u of OVERPASS){
+  for(const u of servers){
     const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
     try{
       const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ac.signal});
@@ -136,14 +139,14 @@ async function search(lat,lon){
     const rx=[...new Set(all.map(p=>p.name.replace(/\s*[-–(|@].*$/,'').trim()))].map(n=>n.replace(/[.*+?^${}()|[\]\\"]/g,'\\$&')).join('|');
     const dLat=WIDE/111000,dLon=WIDE/(111000*Math.cos(lat*Math.PI/180));
     const bb=`${lat-dLat},${lon-dLon},${lat+dLat},${lon+dLon}`;
-    const csv=rx?await overpass(`[out:csv(name;false)][timeout:30][bbox:${bb}];nwr["name"~"^(the )?(${rx})",i]["amenity"~"^(cafe|restaurant|fast_food|pub|bar)$"];out tags;`,'csv',30000).catch(()=>null):'';
+    const csv=rx?await overpass(`[out:csv(name;false)][timeout:30][bbox:${bb}];nwr["name"~"^(the )?(${rx})",i]["amenity"~"^(cafe|restaurant|fast_food|pub|bar)$"];out tags;`,'csv',10000,OVERPASS.slice(0,1)).catch(()=>null):'';
     const wideNames=(csv||all.map(p=>p.name).join('\n')).split('\n').map(norm).filter(Boolean);
     // A site counts as a branch if its name starts with this place's name (e.g. "Pizza Pilgrims Kings Cross").
     const branches=n=>{if(counts[n]==null)counts[n]=wideNames.filter(w=>w===n||(n.length>=6&&w.startsWith(n))).length;return counts[n]};
     let chains=0;
     places=all.filter(p=>{
       const t=p.tags,c=Math.max(1,branches(norm(p.name)));
-      const chain=t['brand:wikidata']||t['brand:wikipedia']||c>MAX_SITES;
+      const chain=t['brand:wikidata']||t['brand:wikipedia']||isKnownChain(norm(p.name))||c>MAX_SITES;
       if(chain)chains++;
       p.sites=c;return !chain;
     }).sort((a,b)=>a.d-b.d);
@@ -155,7 +158,7 @@ async function search(lat,lon){
 function render(){
   layer.clearLayers();markers={};
   const show=places.filter(p=>!hidden.has(p.id)&&(filter==='all'||p.type===filter));
-  status(`<b>${show.length} independent</b> ${filter==='cafe'?'cafés':filter==='restaurant'?'restaurants':'places'} · ${places.chains||0} chains hidden${places.wideOk===false?' · <span title="Wide check failed">limited chain check</span>':''}`);
+  status(`<b>${show.length} independent</b> ${filter==='cafe'?'cafés':filter==='restaurant'?'restaurants':'places'} · ${places.chains||0} chains hidden`);
   show.forEach(p=>{
     const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.type}"></div>`,iconSize:[16,16]})}).addTo(layer);
     m.bindPopup(`<b>${esc(p.name)}</b><br>${fmt(p.d)} away<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.ll[0].toFixed(5)+','+p.ll[1].toFixed(5))}" target="_blank" rel="noopener">Reviews &amp; photos</a>`);
