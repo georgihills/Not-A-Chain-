@@ -1,0 +1,2725 @@
+[
+ {
+  "id": "n410952451",
+  "name": "Broadway Cafe Restaurant",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "BROADWAY CAFE LTD",
+  "company_number": "17632537",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mehmet Ebren",
+   "Ulas Artac"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n410952481",
+  "name": "Café Margoum",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "MARGOUM LTD",
+  "company_number": "10173893",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Seifeddin Hannachi"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n410961390",
+  "name": "The Shannon",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n410961392",
+  "name": "Zeytoon",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "ZEYTOON RESTAURANT LIMITED",
+  "company_number": "15420273",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Mohammadhossein Javaheri"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411096510",
+  "name": "84 West Brasserie & Grill",
+  "postcode": "NW2 3EL",
+  "sites_in_london_osm": 1,
+  "company": "84 WEST LTD",
+  "company_number": "10911883",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Olajide Ajagbe"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411096517",
+  "name": "Vali's Four Seasons",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n411096518",
+  "name": "Nur Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "NUR CAFE LIMITED",
+  "company_number": "10822128",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Jurgita Akkoc"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411096520",
+  "name": "Top Wok",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "TOP WOK (AT) LIMITED",
+  "company_number": "11888273",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Anh To"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411096523",
+  "name": "Milad",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "MILAD LTD",
+  "company_number": "17476358",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Fazlul Haque"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411096526",
+  "name": "Khana",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "KHANA LIMITED",
+  "company_number": "05395860",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Venkata Subbarao Suri"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411115254",
+  "name": "Lininiya",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n411115266",
+  "name": "Mango Grills",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n411115274",
+  "name": "Cafe Guzel",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n411115280",
+  "name": "D'Den",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n411115282",
+  "name": "Persia Restaurant",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "PERSIA RESTAURANT BAR LTD",
+  "company_number": "14594573",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Zahra Rostaminia",
+   "Mr Hassan Tamadon"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411115295",
+  "name": "Momtaz Shisha Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n411115311",
+  "name": "Zombie Games Cafe",
+  "postcode": "NW2 3JX",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n411115315",
+  "name": "Abyssinia",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "ABYSSINIA BRIGHTON LTD",
+  "company_number": "16995896",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Yonas Kebede",
+   "Mrs Daisy Alice Brook"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n411115318",
+  "name": "Villa Carioca",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n534228497",
+  "name": "Arthur's Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "ARTHURS CAFE LTD",
+  "company_number": "10285281",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Maria Luisa Garcia Garramone",
+   "Mr Faustino Giovanni Garramone"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n617344978",
+  "name": "David's Deli",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "DAVID'S DELI U.K. LTD",
+  "company_number": "14738199",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Miss Gurvinder Kaur"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n709103704",
+  "name": "ThongLor",
+  "postcode": "NW8 0RG",
+  "sites_in_london_osm": 2,
+  "company": "THE THONGLOR THAI LTD",
+  "company_number": "15252108",
+  "match_score": 4,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Sittisak Jangcharoenjitkul"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n715707706",
+  "name": "Mosob",
+  "postcode": "W9 3RB",
+  "sites_in_london_osm": 1,
+  "company": "MOSOB CAFE LIMITED",
+  "company_number": "16073635",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Miss Regbe Tsegay Tesfazghi"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n727367499",
+  "name": "Barraco",
+  "postcode": "NW6 4TA",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n1571201518",
+  "name": "W10 Coffee",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n2639537232",
+  "name": "Dhaba@49",
+  "postcode": "W9 2AH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n2867163739",
+  "name": "Zara Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "ZARA CAFE LTD",
+  "company_number": "17398053",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Temesgen Gebrab"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n3246895686",
+  "name": "Dark Habit Coffee",
+  "postcode": "NW6 6NU",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n3501004860",
+  "name": "The Sanctuary Café",
+  "postcode": "NW6 2AP",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n3501030048",
+  "name": "8 oz",
+  "postcode": "NW6 2LX",
+  "sites_in_london_osm": 1,
+  "company": "8OZ LTD",
+  "company_number": "14691503",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Musadiq Azaad Jivraj"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n3700266808",
+  "name": "Helterskelter",
+  "postcode": "NW8 6EB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n3702122886",
+  "name": "Sushi & More",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n3702122894",
+  "name": "Pasticcio",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "PASTICCIO UK LTD",
+  "company_number": "SC903729",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Allan Weaver Bell"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n3841574294",
+  "name": "Liten",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n4160209791",
+  "name": "Singapore Garden",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n4490221546",
+  "name": "Oregano",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "OREGANO LIMITED",
+  "company_number": "03597480",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Abdul Ghaffar"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n4560491378",
+  "name": "Cable co.",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n4646197563",
+  "name": "Mzagangi",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "MZAGANGI LTD",
+  "company_number": "14659762",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Zakaria Mohamed Kamri"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n4677251727",
+  "name": "Wired Co.",
+  "postcode": "NW6 3AY",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n4677251801",
+  "name": "Mikuniya",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "MIKUNIYA UK LTD",
+  "company_number": "16789902",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Ichiro Mimura"
+  ],
+  "owners_corporate": [
+   "Mikuniya Co., Ltd."
+  ],
+  "group": "flagged",
+  "reason": "corporate or legal-entity owner"
+ },
+ {
+  "id": "n5221515321",
+  "name": "An Other Cup",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n5337347121",
+  "name": "Abbey Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "ABBEY MILL COFFEE SHOP LIMITED",
+  "company_number": "10830540",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Jacqueline Baxter"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n5771279655",
+  "name": "Canaletes",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6083061480",
+  "name": "Remon",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6213108777",
+  "name": "Arbil City",
+  "postcode": "NW6 7HY",
+  "sites_in_london_osm": 1,
+  "company": "ARBIL RESTAURANT LIMITED",
+  "company_number": "16950722",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Biryar Ismail"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6334269773",
+  "name": "Pasha Shawarma",
+  "postcode": "NW2 4QR",
+  "sites_in_london_osm": 1,
+  "company": "PASHASHAWARMA LIMITED",
+  "company_number": "15845513",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Zulfu Pasaoglu"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6532493407",
+  "name": "Fora",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "FORA (CITY) RESTAURANT LIMITED",
+  "company_number": "14755497",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Sadettin Guler"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6612064847",
+  "name": "Ritu",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6612064873",
+  "name": "L'Aventure",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "L'AVENTURE (1979) LTD",
+  "company_number": "16499138",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Ms Catherine Parisot"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6612064875",
+  "name": "Caffe Bianco",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6612096706",
+  "name": "Vera's",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "VERA'S BIRTLEY LTD",
+  "company_number": "16707029",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Andrew Finnigan",
+   "Mr Christopher Finnigan"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6629510928",
+  "name": "Belgrave",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6631981212",
+  "name": "London Coffee Bank",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "LONDON COFFEE BANK LTD",
+  "company_number": "16478503",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Tamer Samir Abobakr Ghatas"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6631981309",
+  "name": "Meghna Grill",
+  "postcode": "NW8 0RG",
+  "sites_in_london_osm": 1,
+  "company": "MEGHNA GRILL LIMITED",
+  "company_number": "03721912",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Shailander Kumar Nijhara"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6634098760",
+  "name": "Kish",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6645341517",
+  "name": "Noamans Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6660711712",
+  "name": "The Peppermint",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "PEPPERMINT CAFE LTD",
+  "company_number": "17232289",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Ferhat Coban"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6679797397",
+  "name": "Antika",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "ANTIKA BAR LTD",
+  "company_number": "13185902",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Zahra Arab Jouneghani",
+   "Mrs Maryam Hosseini Sohi"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6679797405",
+  "name": "Chelo",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "CHELO CAFE LTD",
+  "company_number": "SC867605",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Murat Dere"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6684805916",
+  "name": "Billy's Caffe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6703856105",
+  "name": "Da Daniela",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6704630038",
+  "name": "Daniel's",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6739984320",
+  "name": "Tsiakkos & Charcoal",
+  "postcode": "W9 2DU",
+  "sites_in_london_osm": 1,
+  "company": "TSIAKKOS LIMITED",
+  "company_number": "17418496",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Xenophon Georgiou Pitsialis"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6743926764",
+  "name": "Gusto Pizza",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6743936014",
+  "name": "Le Bijou Silvia",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6743936026",
+  "name": "Cafe Mina",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6751790698",
+  "name": "Tent Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6760158810",
+  "name": "The Bread Boutique",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6763093726",
+  "name": "Napoli Express",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "CAFE NAPOLI LTD",
+  "company_number": "15306684",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Nathan Hurford"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6765522913",
+  "name": "Coffeeholic",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6765522920",
+  "name": "Aya Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6766666468",
+  "name": "Beirut By Bite",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6766666471",
+  "name": "Café Noir",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6778729848",
+  "name": "Les Douceurs de la Tentation",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "LES DOUCEURS DE LA TENTATION LIMITED",
+  "company_number": "07463467",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Miss Dimitra Agapidis"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6778729851",
+  "name": "Cairo Nights",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "CAIRO BAR LTD",
+  "company_number": "17293037",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Nooreldin Mohamed",
+   "Mr Mohamed Abdelaziz"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6778729859",
+  "name": "Blake's",
+  "postcode": null,
+  "sites_in_london_osm": 3,
+  "company": "BLAKES BAKERY LIMITED",
+  "company_number": "07200354",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Michael John Blake",
+   "Mrs Deborah Jayne Blake"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6779410892",
+  "name": "Amigos Burgers & Shakes",
+  "postcode": null,
+  "sites_in_london_osm": 3,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6812403710",
+  "name": "Oscar's Lounge",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6814058118",
+  "name": "Four O Five",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6814169333",
+  "name": "Soor",
+  "postcode": null,
+  "sites_in_london_osm": 3,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6814570585",
+  "name": "Sandro's Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6869967506",
+  "name": "Taste of Chamberlayne",
+  "postcode": "NW10 3ND",
+  "sites_in_london_osm": 1,
+  "company": "TASTE OF CHAMBERLAYNE LIMITED",
+  "company_number": "07533820",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Mahmoud Abbas Klicharo"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n6869967508",
+  "name": "My Secret Tearoom",
+  "postcode": "NW10 3ND",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6898896785",
+  "name": "Yamatora",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6955053466",
+  "name": "Mineiro Village",
+  "postcode": "NW2 4QR",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n6955053468",
+  "name": "Curly Coffee Bar",
+  "postcode": "NW2 4QR",
+  "sites_in_london_osm": 1,
+  "company": "CURLY COFFE BAR LTD",
+  "company_number": "14230156",
+  "match_score": 4,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Xhevahir Markaj"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n7033797686",
+  "name": "eX",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "name too short to match"
+ },
+ {
+  "id": "n7257660601",
+  "name": "Oasis Café",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n7276551985",
+  "name": "Your Mum's Kitchen",
+  "postcode": "NW6 3HX",
+  "sites_in_london_osm": 1,
+  "company": "YOUR KITCHEN LTD",
+  "company_number": "17435156",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Mosammat Maksuda Begum"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n7419534224",
+  "name": "Udon Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "UDON LIMITED",
+  "company_number": "11563853",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Miss Katarzyna Irena Dylak"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n9010216119",
+  "name": "Kotta Sushi",
+  "postcode": "NW8 9EB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9043712377",
+  "name": "Paul Express",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9043777883",
+  "name": "Intermission",
+  "postcode": "NW6 2BR",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9410476334",
+  "name": "Hana",
+  "postcode": null,
+  "sites_in_london_osm": 3,
+  "company": "HANA LTD",
+  "company_number": "08233969",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Najaflou Davood"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n9458719528",
+  "name": "Teta's",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9521314326",
+  "name": "Istanbul Shish Grill",
+  "postcode": "NW2 4RA",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9623406717",
+  "name": "Lucky Bean",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "LUCKY BEAN LTD",
+  "company_number": "09785739",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Diana Valerie Palmer",
+   "Mr Michael Palmer"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n9703327078",
+  "name": "Deliveroo Swiss Cottage",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9703327087",
+  "name": "Mia",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9736589373",
+  "name": "Arabesque",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9739391551",
+  "name": "Tania's Coffee",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9739446731",
+  "name": "Little Sichuan",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "LITTLE SICHUAN CATERING LTD",
+  "company_number": "15188105",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [],
+  "owners_corporate": [
+   "Little Sichuan Swiss Cottage Restaurant Ltd"
+  ],
+  "group": "flagged",
+  "reason": "corporate or legal-entity owner"
+ },
+ {
+  "id": "n9796533733",
+  "name": "Green Cottage",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9796533736",
+  "name": "Tony's Pita",
+  "postcode": null,
+  "sites_in_london_osm": 3,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9796533740",
+  "name": "Duck Duck Goose",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "DUCKDUCKGOOSELONDON LIMITED",
+  "company_number": "10299028",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Oliver Henry Julien Brown"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n9796533745",
+  "name": "Pizza Paradiso",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n9828258116",
+  "name": "Garden Breakfast Café",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n11139534514",
+  "name": "Rustic Coffee",
+  "postcode": "W9 3NA",
+  "sites_in_london_osm": 1,
+  "company": "CAFE RUSTICA LIMITED",
+  "company_number": "12995274",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Lucy Amanda Vine"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n11190627273",
+  "name": "SO Café",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "name too short to match"
+ },
+ {
+  "id": "n11333189469",
+  "name": "The Mill House",
+  "postcode": "NW6 1NB",
+  "sites_in_london_osm": 2,
+  "company": "THE MILL HOUSE CAFE LTD",
+  "company_number": "10765009",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Amir Afrazeh Dogaheh"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n11429116969",
+  "name": "BiBi",
+  "postcode": "NW6 1XN",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n11510836819",
+  "name": "Have an Avo",
+  "postcode": "NW6 1DS",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n11510836823",
+  "name": "Takagiya",
+  "postcode": "NW6 1DS",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n11510909813",
+  "name": "Fortune Café",
+  "postcode": "NW6 1DH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n11511905165",
+  "name": "Bombay Nights",
+  "postcode": "NW6 1DS",
+  "sites_in_london_osm": 1,
+  "company": "BOMBAY NIGHTS (DORCHESTER) LTD",
+  "company_number": "17450806",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Goyas Miah"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n11511919076",
+  "name": "Lamassu",
+  "postcode": "NW6 1DS",
+  "sites_in_london_osm": 1,
+  "company": "LAMASSU TAKEAWAY LTD",
+  "company_number": "17474083",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Aydin Maher Ibrahim Shsha"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n11518577203",
+  "name": "Curled Leaf",
+  "postcode": "NW6 1NQ",
+  "sites_in_london_osm": 1,
+  "company": "CURLED LEAF LIMITED",
+  "company_number": "08180368",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Lulzim Mripa",
+   "Mrs Alketa Xhafa-Mripa"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n11889283301",
+  "name": "Chai Chee",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12059379581",
+  "name": "Zebra X",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12059379586",
+  "name": "Gourmet Grind",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12126384723",
+  "name": "Mounia Lounge",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12137780774",
+  "name": "Açai Carioca",
+  "postcode": "NW10 3JH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12137780776",
+  "name": "Curry Nights",
+  "postcode": "NW10 3JH",
+  "sites_in_london_osm": 2,
+  "company": "CURRY NIGHTS LIMITED",
+  "company_number": "09327720",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Islam Uddin Ahmed"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12139743478",
+  "name": "Ciullo's",
+  "postcode": "NW10 5RU",
+  "sites_in_london_osm": 1,
+  "company": "CIULLOSTERIA LIMITED",
+  "company_number": "07597934",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Giuseppe Calcagno"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12144256514",
+  "name": "Ruhit's",
+  "postcode": "NW2 5HG",
+  "sites_in_london_osm": 1,
+  "company": "RUHIT SPICE AND GRILL LTD",
+  "company_number": "16897789",
+  "match_score": 4,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mrs Jamana Islam"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12144256515",
+  "name": "Cuore",
+  "postcode": "NW2 5HH",
+  "sites_in_london_osm": 1,
+  "company": "CUORE LTD",
+  "company_number": "14154580",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Miss Anahid Randazzo",
+   "Mr Umberto Gambardella"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12146360998",
+  "name": "Yoshoku",
+  "postcode": "NW2 4QU",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12153302143",
+  "name": "Desire Coffee & Bistro",
+  "postcode": "NW2 5HG",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12153688745",
+  "name": "Et House",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12153714562",
+  "name": "Zin",
+  "postcode": "NW10 5RX",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12153714567",
+  "name": "Bel & Nev",
+  "postcode": "NW10 5RX",
+  "sites_in_london_osm": 1,
+  "company": "BEL & NEV CAFE LTD",
+  "company_number": "09813854",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Nevio Luiz Aranha Dartora Filho",
+   "Ms Bella Rowan Baistow Clare Dartora"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12155114657",
+  "name": "Aloha",
+  "postcode": "NW10 3ND",
+  "sites_in_london_osm": 1,
+  "company": "ALOHA BRIDLINGTON LTD",
+  "company_number": "12075018",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Darren Craig Skeggs",
+   "Mr James Morrison"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12155114659",
+  "name": "Shishlique",
+  "postcode": "NW10 3ND",
+  "sites_in_london_osm": 1,
+  "company": "SHISHLIQUE LTD",
+  "company_number": "11932387",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Hafiz Waqas"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12155114662",
+  "name": "Mineiro",
+  "postcode": "NW10 3ND",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12157593930",
+  "name": "Birria Taco",
+  "postcode": "NW10 3ND",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12206850318",
+  "name": "Arponna",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12206850320",
+  "name": "Cavallino",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12206850327",
+  "name": "Sushi Masa",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "SUSHI MASAGO LTD",
+  "company_number": "13565736",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Abdul Maleek Mansoor"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12206865917",
+  "name": "Lezziz Charcoal Grill",
+  "postcode": "NW2 5SJ",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12206915415",
+  "name": "The Best Broasted",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "THE BEST BROASTED WILLESDEN LIMITED",
+  "company_number": "15170961",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Amir Ahmad"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12206915418",
+  "name": "Lezziz Gourmet Kitchen",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "LEZZIZ LTD",
+  "company_number": "11434064",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Huseyin Samil"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n12314226414",
+  "name": "Motcombs",
+  "postcode": "NW6 6NX",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12438792636",
+  "name": "Xoxo",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12443821297",
+  "name": "Café Larache",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12578784159",
+  "name": "Dawn Seal",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12598255301",
+  "name": "Mama's Kubo",
+  "postcode": "NW3 6DN",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12638482101",
+  "name": "Don't Tell Dad",
+  "postcode": "NW6 6RD",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n12647848401",
+  "name": "London Coffee Bank",
+  "postcode": "NW6 7JN",
+  "sites_in_london_osm": 2,
+  "company": "LONDON COFFEE BANK LTD",
+  "company_number": "16478503",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Tamer Samir Abobakr Ghatas"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n13195681986",
+  "name": "Grocery Post",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "GROCERY POST LIMITED",
+  "company_number": "12560781",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Tarun Shahani",
+   "Mr James Cartwright",
+   "Mr James Bostock"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n13200775701",
+  "name": "Sanzio",
+  "postcode": "NW2 4NH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n13879037544",
+  "name": "Spice Deli",
+  "postcode": "NW6 3HX",
+  "sites_in_london_osm": 1,
+  "company": "SPICE DELI LIMITED",
+  "company_number": "09716652",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mrs Kim Wilshaw",
+   "Mr Tarun Deepak Chandani"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n13918209501",
+  "name": "Took Took West Hampstead",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n13922532865",
+  "name": "La Crêperie de Hampstead",
+  "postcode": "NW6 1SD",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n13961749270",
+  "name": "Rose's",
+  "postcode": "NW6 7JN",
+  "sites_in_london_osm": 2,
+  "company": "ROSES & JAY LIMITED",
+  "company_number": "16295224",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Chunhua Gao"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "n13961749273",
+  "name": "Ariana II",
+  "postcode": "NW6 7JN",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n14224537646",
+  "name": "The Playhut Café",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n14348768274",
+  "name": "Belsize Priory Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n14372558913",
+  "name": "Kindness Cafe",
+  "postcode": "W10 5BZ",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n14399414980",
+  "name": "Bone Cafe",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "n14480574585",
+  "name": "The Khas Lounge",
+  "postcode": "NW10 3NB",
+  "sites_in_london_osm": 1,
+  "company": "THE KHAS LOUNGE LTD",
+  "company_number": "15194955",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Taraul Islam"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w58700074",
+  "name": "Park Café",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w65658400",
+  "name": "Carmel",
+  "postcode": "NW6 6RA",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w71218652",
+  "name": "Abi's",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w71218655",
+  "name": "Bohemia House",
+  "postcode": "NW6 2LX",
+  "sites_in_london_osm": 1,
+  "company": "BOHEMIA HOUSE LONDON LTD",
+  "company_number": "15769176",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Michal Lucan",
+   "Mr Zdenek Kudr"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w71218694",
+  "name": "La Diva",
+  "postcode": "NW6 7EP",
+  "sites_in_london_osm": 1,
+  "company": "LA DIVA CAFE LTD",
+  "company_number": "17102177",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Enkeleda Cepele"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w72041480",
+  "name": "Pyrá",
+  "postcode": "NW6 6RD",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w72567898",
+  "name": "The Park Cafe",
+  "postcode": "NW6 6SG",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w75640206",
+  "name": "Giggling Angel",
+  "postcode": "NW6 2QN",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w75640208",
+  "name": "Two Twins Tacos",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w75640210",
+  "name": "Ciao Ciao",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "CIAO CIAO ITALIA LIMITED",
+  "company_number": "10069072",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Rudin Gjakova"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w95213584",
+  "name": "Duck Duck Goose",
+  "postcode": "NW6 2BS",
+  "sites_in_london_osm": 2,
+  "company": "DUCKDUCKGOOSELONDON LIMITED",
+  "company_number": "10299028",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Oliver Henry Julien Brown"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w97966894",
+  "name": "Bob's Cafe",
+  "postcode": "NW6 6NH",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w97966897",
+  "name": "Casa Felicia",
+  "postcode": "NW6 6NH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w100821694",
+  "name": "Bistro Olivo",
+  "postcode": "NW6 4LA",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w107710479",
+  "name": "Shanzelize",
+  "postcode": "NW6 6HT",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w108077485",
+  "name": "Ekin",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w108077531",
+  "name": "Zero, 75",
+  "postcode": "NW6 4AA",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w109187438",
+  "name": "Curry House",
+  "postcode": "NW6 5SB",
+  "sites_in_london_osm": 2,
+  "company": "CURRY HOUSE (CLIFTON) LTD",
+  "company_number": "15881402",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Md Thwarequl Islam"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w118805832",
+  "name": "Imperial",
+  "postcode": "NW6 4LJ",
+  "sites_in_london_osm": 3,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w122009326",
+  "name": "Loft Coffee Company",
+  "postcode": "NW6 3BS",
+  "sites_in_london_osm": 1,
+  "company": "LOFT COFFEE COMPANY LIMITED",
+  "company_number": "08222023",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Sung-Jae Lee"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w122009329",
+  "name": "Pho Ta",
+  "postcode": "NW6 3BS",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w123092724",
+  "name": "Spicy Basil",
+  "postcode": "NW6 7HY",
+  "sites_in_london_osm": 1,
+  "company": "SPICY BASIL 147 LIMITED",
+  "company_number": "15483784",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mrs Angsana Witthayawatthanarat"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w123092743",
+  "name": "Maison de la Vie",
+  "postcode": "NW6 4JD",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w123704066",
+  "name": "Philipsan Sushi",
+  "postcode": "NW6 7JG",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w156619431",
+  "name": "Sushi Murasaki",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w237284936",
+  "name": "Bombay Flame",
+  "postcode": "NW6 4TE",
+  "sites_in_london_osm": 1,
+  "company": "BOMBAY FLAME UK LTD",
+  "company_number": "16914217",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Masum Miah"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w239482107",
+  "name": "Cafe Bon",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w239482109",
+  "name": "The Petite Corée",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w239812210",
+  "name": "Nona Swiss Cottage",
+  "postcode": "NW6 3QE",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w256331317",
+  "name": "Vera's",
+  "postcode": "NW10 3JJ",
+  "sites_in_london_osm": 2,
+  "company": "VERA'S BIRTLEY LTD",
+  "company_number": "16707029",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Andrew Finnigan",
+   "Mr Christopher Finnigan"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w282084636",
+  "name": "Petit Cafe",
+  "postcode": "W9 1EU",
+  "sites_in_london_osm": 1,
+  "company": "PETIT CAFE LIMITED",
+  "company_number": "09596286",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Adam Beainy"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w283219954",
+  "name": "Almas",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "ALMAS A AHMED FOODS LTD",
+  "company_number": "12343327",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Almas Ali Ahmed"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w283219955",
+  "name": "Mamma Santissima",
+  "postcode": "NW8 0RH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w286852511",
+  "name": "Tim's Café and Restaurant",
+  "postcode": "NW6 4PP",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w321784558",
+  "name": "Lena's Cafe 2",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w345630059",
+  "name": "Sudu",
+  "postcode": "NW6 6NL",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w359563996",
+  "name": "Nile Cafe",
+  "postcode": "W9 3JU",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w361341231",
+  "name": "Maida Hill Cafe",
+  "postcode": "W9 3ET",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w365916815",
+  "name": "Cent Anni",
+  "postcode": "NW8 0NB",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w366206101",
+  "name": "Yugn",
+  "postcode": "NW8 9QB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w437775111",
+  "name": "Polanco",
+  "postcode": "NW10 3NB",
+  "sites_in_london_osm": 1,
+  "company": "POLANCO02 LTD",
+  "company_number": "16704442",
+  "match_score": 4,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Luis Felipe Sanchez Luna",
+   "Mr Vicente Marcelo Siebels"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w437775112",
+  "name": "Sacro Cuore",
+  "postcode": "NW10 3NB",
+  "sites_in_london_osm": 1,
+  "company": "SACRO CUORE LIMITED",
+  "company_number": "07817597",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Adam Scott Clark"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w437775114",
+  "name": "Frigideira",
+  "postcode": "NW10 3NB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w439037543",
+  "name": "Crab Lab",
+  "postcode": "NW10 3JD",
+  "sites_in_london_osm": 1,
+  "company": "CRAB LAB LTD",
+  "company_number": "15653530",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Miss Melissa Nouara Mouri"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w439037562",
+  "name": "Wildcard",
+  "postcode": "NW10 3JD",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w439037565",
+  "name": "Double Shot",
+  "postcode": "NW10 5LE",
+  "sites_in_london_osm": 1,
+  "company": "DOUBLE SHOT LDN LIMITED",
+  "company_number": "13054985",
+  "match_score": 4,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Bobir Mamedov",
+   "Mr Ulugbek Begmatov"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w439037572",
+  "name": "The Vault TCG",
+  "postcode": "W10 4AE",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w460379448",
+  "name": "D'Broa",
+  "postcode": "NW10 3JP",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w463912220",
+  "name": "Farrouj",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "company": "FARROUJ LTD",
+  "company_number": "16566988",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Marwan Alrefai",
+   "Mr Zaki Sarhan"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w463912984",
+  "name": "Lisi",
+  "postcode": "NW6 5PS",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w463913051",
+  "name": "Saj & Juice",
+  "postcode": "NW6 5PS",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w464125825",
+  "name": "Sarah Leen",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w464125829",
+  "name": "Mourjam",
+  "postcode": "W9 2AB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w464125841",
+  "name": "The Little Coffee Tree",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w465203440",
+  "name": "Peppermint",
+  "postcode": null,
+  "sites_in_london_osm": 2,
+  "company": "PEPPERMINT CAFE LTD",
+  "company_number": "17232289",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Ferhat Coban"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w465203443",
+  "name": "Awa Kitchen",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w470370140",
+  "name": "Mantu",
+  "postcode": "NW6 2AD",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w470422358",
+  "name": "Anjanaas",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w470422404",
+  "name": "Vijay",
+  "postcode": "NW6 7RF",
+  "sites_in_london_osm": 1,
+  "company": "VIJAY CATERING SERVICES LTD",
+  "company_number": "17166044",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Vijay Kumar"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w470422425",
+  "name": "Nilo's",
+  "postcode": "NW6 7RB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w470422438",
+  "name": "Bombay Bicycle Chef",
+  "postcode": "NW6 7ST",
+  "sites_in_london_osm": 2,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w470422458",
+  "name": "Cafe Lotte",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w473654235",
+  "name": "Mandalay Golden Myanmar",
+  "postcode": "NW6 2DB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w473654236",
+  "name": "Quartieri",
+  "postcode": "NW6 2DB",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w473654244",
+  "name": "280 Degrees",
+  "postcode": "NW6 2BY",
+  "sites_in_london_osm": 1,
+  "company": "280 DEGREES RESTAURANT AND BAR LIMITED",
+  "company_number": "08356750",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Ms Gloria Ngozi Bernards-Nwogu"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w473654253",
+  "name": "Gece Gunduz",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w473654307",
+  "name": "Sarracino",
+  "postcode": "NW6 3AY",
+  "sites_in_london_osm": 1,
+  "company": "SARRACINO WINE BAR LIMITED",
+  "company_number": "16179880",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Salvatore Solitro",
+   "Mr Gennaro Passaro"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w473654309",
+  "name": "Pham House",
+  "postcode": "NW6 3AY",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w548327108",
+  "name": "Streets Coffee",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w548327118",
+  "name": "ENSH",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w579391170",
+  "name": "Bistro 267",
+  "postcode": "NW6 7JR",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w698735257",
+  "name": "Maido",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w792327522",
+  "name": "Morso",
+  "postcode": "NW8 0RH",
+  "sites_in_london_osm": 1,
+  "company": "MORSO VEGAN LTD",
+  "company_number": "14843659",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Georgia Barton",
+   "Matthew Puchowski"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w792327526",
+  "name": "Geamos",
+  "postcode": "NW8 0RH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w792327537",
+  "name": "Hiro",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w796557417",
+  "name": "Woodoven Pizza",
+  "postcode": "NW6 7QE",
+  "sites_in_london_osm": 1,
+  "company": "WOOD OVEN PIZZA (CHEADLE ) LTD",
+  "company_number": "12736970",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Blerim Visoka"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w796557418",
+  "name": "Oak & Bean Coffee House",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w807390332",
+  "name": "Casbah Café",
+  "postcode": "W10 4RA",
+  "sites_in_london_osm": 1,
+  "company": "CASBAH GRILL LTD",
+  "company_number": "17483089",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Walid Sissani"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w818609844",
+  "name": "Taherah",
+  "postcode": "NW3 5AR",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w935915816",
+  "name": "Bradleys",
+  "postcode": "NW3 3NR",
+  "sites_in_london_osm": 1,
+  "company": "BRADLEYS COFFEE LIMITED",
+  "company_number": "04077889",
+  "match_score": 4,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Simon Paul Bradley",
+   "Mrs Elaine Bradley",
+   "Mr James Robert Bradley"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w945275976",
+  "name": "Oliver's Village Café",
+  "postcode": "NW3 5BE",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w1018765419",
+  "name": "Kyel",
+  "postcode": "NW2 3UH",
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w1018765420",
+  "name": "Wok Box",
+  "postcode": "NW2 3UH",
+  "sites_in_london_osm": 1,
+  "company": "WOK & BOX ASHTON LIMITED",
+  "company_number": "16128440",
+  "match_score": 3,
+  "same_postcode_area": false,
+  "owners_individual": [
+   "Mr Imran Zamir"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w1018848843",
+  "name": "Gredy Burgers",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w1018848845",
+  "name": "Kilburn Social Club & Shisha",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ },
+ {
+  "id": "w1031730353",
+  "name": "Piccolo",
+  "postcode": "NW6 2QJ",
+  "sites_in_london_osm": 1,
+  "company": "PICCOLO CAFE LONDON LIMITED",
+  "company_number": "11656976",
+  "match_score": 5,
+  "same_postcode_area": true,
+  "owners_individual": [
+   "Mr Marco Ardani"
+  ],
+  "owners_corporate": [],
+  "group": "likely_independent",
+  "reason": "all owners are individuals"
+ },
+ {
+  "id": "w1379155816",
+  "name": "Bar Bicicletta",
+  "postcode": null,
+  "sites_in_london_osm": 1,
+  "group": "unmatched",
+  "reason": "no active food-business company with a matching name"
+ }
+]
