@@ -11,7 +11,7 @@ The app reads ch.json (checked venues only). Owner names are not published in th
 
 Env: CH_API_KEY. Optional: MAX_MINUTES (default 300).
 """
-import base64, json, os, re, sys, time, urllib.parse, urllib.request
+import base64, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 FOOD_SIC = {"56101", "56102", "56103", "56210", "56290", "56301", "56302", "10710"}
 KEY = os.environ.get("CH_API_KEY") or sys.exit("CH_API_KEY not set")
@@ -87,6 +87,18 @@ except FileNotFoundError:
 today = time.strftime("%Y-%m-%d")
 cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - RECHECK_DAYS * 86400))
 pending = [p for p in todo if p["i"] not in cache or cache[p["i"]].get("d", "") < cutoff]
+# Central London first (Tottenham Court Road), working outwards.
+C = (51.5163, -0.1310)
+pending.sort(key=lambda p: (p["y"] - C[0]) ** 2 + ((p["x"] - C[1]) * math.cos(math.radians(51.5))) ** 2)
+
+
+def save_and_publish(msg):
+    json.dump(cache, open("ch_results.json", "w"), separators=(",", ":"))
+    checked = {k: {"co": r["co"], "no": r["no"], "since": r.get("since")} for k, r in cache.items() if r["r"] == "checked"}
+    json.dump({"updated": today, "venues": checked}, open("ch.json", "w"), separators=(",", ":"), ensure_ascii=False)
+    if os.environ.get("GITHUB_ACTIONS"):
+        subprocess.run("git add ch_results.json ch.json && (git diff --cached --quiet || git commit -qm '%s') && git pull -q --rebase && git push -q" % msg, shell=True)
+    return len(checked)
 print(f"{len(todo)} eligible venues, {len(pending)} still to check")
 
 done = 0
@@ -97,12 +109,10 @@ for v in pending:
     r["d"] = today
     cache[v["i"]] = r
     done += 1
-    if done % 200 == 0:
-        json.dump(cache, open("ch_results.json", "w"), separators=(",", ":"))
-        print(f"{done} checked this run")
+    if done % 300 == 0:
+        print(f"{done} checked this run; {save_and_publish('Ownership check progress')} ownership-checked so far")
 
-json.dump(cache, open("ch_results.json", "w"), separators=(",", ":"))
-checked = {k: {"co": r["co"], "no": r["no"], "since": r.get("since")} for k, r in cache.items() if r["r"] == "checked"}
-json.dump({"updated": today, "venues": checked}, open("ch.json", "w"), separators=(",", ":"), ensure_ascii=False)
+n_checked = save_and_publish("Ownership check batch")
+checked = range(n_checked)
 left = sum(1 for p in todo if p["i"] not in cache)
 print(f"Checked {done} this run. Total cached {len(cache)}, ownership-checked {len(checked)}, still unchecked {left}")
