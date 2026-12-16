@@ -65,6 +65,8 @@ main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
 .cafe{background:var(--coffee)}.restaurant{background:var(--food)}
 .nm{font-weight:600;font-size:17px}
 .meta{font-size:14px;color:var(--mute)}
+.go{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.go a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
 .acts{display:flex;gap:14px;margin-top:6px;font-size:14px;flex-wrap:wrap}
 .acts a,.acts button{color:var(--red);background:none;border:0;padding:0;min-height:32px;cursor:pointer;font-weight:600;text-decoration:none}
 .empty{padding:32px 16px;color:var(--mute);text-align:center}
@@ -102,6 +104,12 @@ let meMarker=null,ring=null,center=null,places=[],filter='all',markers={};
 const status=t=>$('#status').innerHTML=t;
 const norm=n=>n.toLowerCase().replace(/\s*[-–(|@].*$/,'').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
 const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const walkMin=m=>Math.max(1,Math.round(m*1.3/80));
+// Opens turn-by-turn directions in Apple Maps on iPhone/iPad, Google Maps elsewhere.
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const dirUrl=(p,m)=>{const d=`${p.ll[0]},${p.ll[1]}`;return IOS
+  ?`https://maps.apple.com/?daddr=${d}&q=${encodeURIComponent(p.name)}&dirflg=${{walk:'w',drive:'d',transit:'r'}[m]}`
+  :`https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=${{walk:'walking',drive:'driving',transit:'transit'}[m]}`};
 const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 
 // Try each server in turn; a server counts as failed if it errors, times out, or returns an error page instead of data.
@@ -176,12 +184,12 @@ function render(){
   status(`<b>${show.length} independent</b> ${filter==='cafe'?'cafés':filter==='restaurant'?'restaurants':'places'} · ${places.chains||0} chains hidden`);
   show.forEach(p=>{
     const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.type}"></div>`,iconSize:[16,16]})}).addTo(layer);
-    m.bindPopup(`<b>${esc(p.name)}</b><br>${fmt(p.d)} away<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.ll[0].toFixed(5)+','+p.ll[1].toFixed(5))}" target="_blank" rel="noopener">Reviews &amp; photos</a>`);
+    m.bindPopup(`<b>${esc(p.name)}</b><br>${fmt(p.d)} away · ~${walkMin(p.d)} min walk<br><a href="${dirUrl(p,'walk')}" target="_blank" rel="noopener">Walk here</a> · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.ll[0].toFixed(5)+','+p.ll[1].toFixed(5))}" target="_blank" rel="noopener">Reviews &amp; photos</a>`);
     m.on('click',()=>focus(p.id,false));
     markers[p.id]=m;
   });
   $('#list').innerHTML=show.length?show.map(p=>{
-    const t=p.tags,bits=[p.type==='cafe'?'Café':'Restaurant',t.cuisine&&t.cuisine.replace(/[_;]/g,' '),fmt(p.d)].filter(Boolean).map(esc).join(' · ');
+    const t=p.tags,bits=[p.type==='cafe'?'Café':'Restaurant',t.cuisine&&t.cuisine.replace(/[_;]/g,' '),fmt(p.d)+' · ~'+walkMin(p.d)+' min walk'].filter(Boolean).map(esc).join(' · ');
     const web=t.website||t['contact:website'];
     const where=[t['addr:street'],t['addr:postcode']||t['addr:city']].filter(Boolean).join(' ');
     const gq=encodeURIComponent(p.name+' '+(where||`${p.ll[0].toFixed(5)},${p.ll[1].toFixed(5)}`));
@@ -189,7 +197,8 @@ function render(){
     return `<li data-id="${esc(p.id)}"><span class="dot ${esc(p.type)}"></span><div>
       <div class="nm">${esc(p.name)}</div><div class="meta">${bits}</div>
       ${t.opening_hours?`<div class="meta">${esc(t.opening_hours)}</div>`:''}
-      <div class="acts"><a href="https://www.google.com/maps/dir/?api=1&destination=${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">Directions</a>
+      <div class="go">${['walk','drive','transit'].map(m=>`<a href="${dirUrl(p,m)}" target="_blank" rel="noopener">${{walk:'🚶 Walk',drive:'🚗 Drive',transit:'🚇 Transit'}[m]}</a>`).join('')}</div>
+      <div class="acts">
       <a href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">Google reviews</a>
       <a href="https://www.tripadvisor.co.uk/Search?q=${tq}" target="_blank" rel="noopener">Tripadvisor</a>
       ${web&&/^https?:/.test(web)?`<a href="${esc(web)}" target="_blank" rel="noopener">Website</a>`:''}
