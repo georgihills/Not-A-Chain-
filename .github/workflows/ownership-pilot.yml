@@ -1,0 +1,40 @@
+name: Ownership pilot (Kilburn)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/ownership_pilot.py
+      - .github/workflows/ownership-pilot.yml
+
+permissions:
+  contents: write
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check for API key
+        id: key
+        env:
+          CH_API_KEY: ${{ secrets.CH_API_KEY }}
+        run: |
+          if [ -z "$CH_API_KEY" ]; then echo "No CH_API_KEY secret yet — skipping."; echo "ok=false" >> $GITHUB_OUTPUT; else echo "ok=true" >> $GITHUB_OUTPUT; fi
+      - name: Run pilot
+        if: steps.key.outputs.ok == 'true'
+        env:
+          CH_API_KEY: ${{ secrets.CH_API_KEY }}
+        run: python scripts/ownership_pilot.py
+      - name: Commit results
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pilot
+          git diff --cached --quiet || git commit -m "Ownership pilot results"
+          git pull --rebase -q && git push
