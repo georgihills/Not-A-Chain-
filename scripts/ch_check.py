@@ -52,11 +52,23 @@ def outward(pc):
     return re.sub(r"\s+", " ", (pc or "").upper().strip()).split(" ")[0]
 
 
+VERSION = 2  # v2: postcodes and registered names from the Food Hygiene Rating data
+
+
 def check(v):
-    vn, vout = norm(v["n"]), outward(v.get("p"))
+    r = check_name(v, v["n"])
+    if r["r"] == "nomatch" and v.get("f"):
+        r = check_name(v, v["f"])  # registered business name from the food hygiene register
+        if r["r"] != "nomatch":
+            r["via"] = "fhrs"
+    return r
+
+
+def check_name(v, query):
+    vn, vout = norm(query), outward(v.get("p"))
     if len(vn) < 3 or not vout:
         return {"r": "nomatch"}
-    res = get("/search/companies", q=v["n"], items_per_page=20) or {}
+    res = get("/search/companies", q=query, items_per_page=20) or {}
     for c in res.get("items", []):
         if c.get("company_status") != "active":
             continue
@@ -86,7 +98,8 @@ except FileNotFoundError:
     cache = {}
 today = time.strftime("%Y-%m-%d")
 cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - RECHECK_DAYS * 86400))
-pending = [p for p in todo if p["i"] not in cache or cache[p["i"]].get("d", "") < cutoff]
+pending = [p for p in todo if p["i"] not in cache or cache[p["i"]].get("d", "") < cutoff
+           or (cache[p["i"]]["r"] == "nomatch" and cache[p["i"]].get("v", 1) < VERSION and p.get("f"))]
 # Central London first (Tottenham Court Road), working outwards.
 C = (51.5163, -0.1310)
 pending.sort(key=lambda p: (p["y"] - C[0]) ** 2 + ((p["x"] - C[1]) * math.cos(math.radians(51.5))) ** 2)
@@ -107,6 +120,7 @@ for v in pending:
         break
     r = check(v)
     r["d"] = today
+    r["v"] = VERSION
     cache[v["i"]] = r
     done += 1
     if done % 300 == 0:

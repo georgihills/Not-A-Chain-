@@ -2,7 +2,7 @@
 
 Each place gets a branch count: how many places across Greater London share its name.
 """
-import json, re, sys, time, urllib.parse, urllib.request
+import json, math, re, sys, time, urllib.parse, urllib.request
 
 BBOX = "51.28,-0.52,51.70,0.34"  # Greater London
 SERVERS = [
@@ -64,8 +64,90 @@ for e in els:
         "c": counts.get(norm(t["name"]), 1),
         "b": 1 if (t.get("brand:wikidata") or t.get("brand:wikipedia")) else 0,
         **{k2: t[k1] for k1, k2 in [("cuisine", "u"), ("opening_hours", "h"), ("website", "w"), ("contact:website", "w"),
-                                    ("addr:street", "s"), ("addr:postcode", "p"), ("addr:city", "z")] if k1 in t},
+                                    ("addr:street", "s"), ("addr:postcode", "p"), ("addr:city", "z"), ("fhrs:id", "fid")] if k1 in t},
     })
+
+
+# ---- Food Hygiene Rating Scheme (FSA): fill missing postcodes and record the registered business name ----
+def fhrs(path):
+    req = urllib.request.Request("https://api.ratings.food.gov.uk" + path,
+                                 headers={"x-api-version": "2", "Accept": "application/json", "User-Agent": "not-a-chain/1.0"})
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.load(r)
+        except Exception as e:
+            print(f"FHRS {path}: {e}", file=sys.stderr); time.sleep(10)
+    return None
+
+
+def fhrs_london():
+    auths = (fhrs("/Authorities") or {}).get("authorities", [])
+    london = [a for a in auths if a.get("RegionName") == "London"]
+    print(f"FHRS: {len(london)} London authorities")
+    est = []
+    for a in london:
+        for btype in (1, 7844):  # Restaurant/Cafe/Canteen, Takeaway/sandwich shop
+            page = 1
+            while True:
+                d = fhrs(f"/Establishments?localAuthorityId={a['LocalAuthorityId']}&businessTypeId={btype}&pageSize=5000&pageNumber={page}")
+                if not d:
+                    break
+                est += d.get("establishments", [])
+                if page >= (d.get("meta") or {}).get("totalPages", 1):
+                    break
+                page += 1
+    return est
+
+
+def similar(a, b):
+    a, b = norm(a), norm(b)
+    return bool(a and b) and (a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a))))
+
+
+try:
+    est = fhrs_london()
+    print(f"FHRS: {len(est)} establishments")
+    by_id, grid = {}, {}
+    for e in est:
+        g = e.get("geocode") or {}
+        try:
+            lat, lon = float(g.get("latitude")), float(g.get("longitude"))
+        except (TypeError, ValueError):
+            lat = lon = None
+        rec = {"id": str(e.get("FHRSID")), "name": e.get("BusinessName") or "", "pc": (e.get("PostCode") or "").strip(), "lat": lat, "lon": lon}
+        by_id[rec["id"]] = rec
+        if lat is not None:
+            grid.setdefault((round(lat, 3), round(lon, 3)), []).append(rec)
+    filled = named = 0
+    for p in out:
+        hit = by_id.get(str(p.get("fid", "")).strip())
+        if not hit:
+            ky, kx = round(p["y"], 3), round(p["x"], 3)
+            best = None
+            for dy in (-0.001, 0, 0.001):
+                for dx in (-0.001, 0, 0.001):
+                    for r in grid.get((round(ky + dy, 3), round(kx + dx, 3)), []):
+                        dm = math.hypot((r["lat"] - p["y"]) * 111000, (r["lon"] - p["x"]) * 69000)
+                        if dm <= 80 and similar(p["n"], r["name"]) and (best is None or dm < best[0]):
+                            best = (dm, r)
+            if not best:
+                # No name match: accept a single unambiguous establishment within 25 m (often the registered company name).
+                close = [r for dy in (-0.001, 0, 0.001) for dx in (-0.001, 0, 0.001)
+                         for r in grid.get((round(ky + dy, 3), round(kx + dx, 3)), [])
+                         if math.hypot((r["lat"] - p["y"]) * 111000, (r["lon"] - p["x"]) * 69000) <= 25]
+                if len(close) == 1:
+                    best = (0, close[0])
+            hit = best[1] if best else None
+        if not hit:
+            continue
+        if not p.get("p") and hit["pc"]:
+            p["p"] = hit["pc"]; filled += 1
+        if hit["name"] and norm(hit["name"]) != norm(p["n"]):
+            p["f"] = hit["name"]; named += 1
+    print(f"FHRS: filled {filled} missing postcodes, recorded {named} registered names")
+except Exception as e:
+    print(f"FHRS step skipped: {e}", file=sys.stderr)
 
 with open("data.json", "w", encoding="utf-8") as f:
     json.dump({"updated": time.strftime("%Y-%m-%d"), "bbox": BBOX, "places": out}, f, ensure_ascii=False, separators=(",", ":"))
