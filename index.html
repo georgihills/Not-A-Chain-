@@ -46,6 +46,7 @@ form.where button{min-height:44px;border:0;border-radius:22px;padding:0 16px;bac
       <option value="2000">2 km</option>
     </select>
     <button id="locate" aria-pressed="false">📍 Near me</button>
+    <button id="vonly" aria-pressed="true">✓ Verified only</button>
   </div>
   <form class="where" id="where">
     <input id="q" placeholder="Or type a postcode or area" autocomplete="postal-code" aria-label="Postcode or area">
@@ -69,6 +70,9 @@ main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
 .go a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
 .acts{display:flex;gap:14px;margin-top:6px;font-size:14px;flex-wrap:wrap}
 .acts a,.acts button{color:var(--red);background:none;border:0;padding:0;min-height:32px;cursor:pointer;font-weight:600;text-decoration:none}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:#1f6f5c;border-radius:10px;padding:2px 8px;vertical-align:2px}
+.vinfo{font-size:13px;color:var(--mute);margin-top:4px}.vinfo a{color:var(--red)}
+.pin.ok{outline:3px solid #ffd23f}
 .empty{padding:32px 16px;color:var(--mute);text-align:center}
 .pin{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .me{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 6px rgba(230,59,46,.25)}
@@ -79,7 +83,7 @@ main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
   <section style="overflow:auto">
     <div class="status" id="status">Tap <b>Near me</b> or enter a postcode to start.</div>
     <ul id="list"></ul>
-    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. Chains are detected automatically (brand tags, a list of known chains, and counting same-name sites across London), so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
+    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. “Verified independent” means founder, family or individually owned, 3 sites or fewer, and no private equity or corporate majority — checked by hand. Other places are filtered for chains automatically, so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
   </section>
 </main>
 
@@ -99,7 +103,12 @@ const saveHidden=()=>{try{localStorage.setItem('nac-hidden',JSON.stringify([...h
 const map=L.map('map',{zoomControl:false}).setView([51.5072,-0.1276],13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const layer=L.layerGroup().addTo(map);
-let meMarker=null,ring=null,center=null,places=[],filter='all',markers={};
+let meMarker=null,ring=null,center=null,places=[],filter='all',markers={},verifiedOnly=true;
+// Hand-checked ownership results (verified.json): pass = verified independent, fail = excluded.
+let V={venues:{},failed_names:{}};
+fetch('verified.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d){V=d;if(center)render()}}).catch(()=>{});
+const vOf=p=>V.venues[p.id];
+const failsCheck=p=>(vOf(p)&&vOf(p).status==='fail')||!!V.failed_names[p.name.toLowerCase()];
 
 const status=t=>$('#status').innerHTML=t;
 const norm=n=>n.toLowerCase().replace(/\s*[-–(|@].*$/,'').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
@@ -180,10 +189,14 @@ async function search(lat,lon){
 
 function render(){
   layer.clearLayers();markers={};
-  const show=places.filter(p=>!hidden.has(p.id)&&(filter==='all'||p.type===filter));
-  status(`<b>${show.length} independent</b> ${filter==='cafe'?'cafés':filter==='restaurant'?'restaurants':'places'} · ${places.chains||0} chains hidden`);
+  const base=places.filter(p=>!hidden.has(p.id)&&!failsCheck(p)&&(filter==='all'||p.type===filter));
+  const show=verifiedOnly?base.filter(p=>vOf(p)&&vOf(p).status==='pass'):base;
+  const kind=filter==='cafe'?'cafés':filter==='restaurant'?'restaurants':'places';
+  status(verifiedOnly
+    ?`<b>${show.length} verified independent</b> ${kind} · ${base.length-show.length} not yet checked (tap “✓ Verified only” to see them)`
+    :`<b>${show.length} independent</b> ${kind} (✓ = verified) · ${places.chains||0} chains hidden`);
   show.forEach(p=>{
-    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.type}"></div>`,iconSize:[16,16]})}).addTo(layer);
+    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.type}${vOf(p)?' ok':''}"></div>`,iconSize:[16,16]})}).addTo(layer);
     m.bindPopup(`<b>${esc(p.name)}</b><br>${fmt(p.d)} away · ~${walkMin(p.d)} min walk<br><a href="${dirUrl(p,'walk')}" target="_blank" rel="noopener">Walk here</a> · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.ll[0].toFixed(5)+','+p.ll[1].toFixed(5))}" target="_blank" rel="noopener">Reviews &amp; photos</a>`);
     m.on('click',()=>focus(p.id,false));
     markers[p.id]=m;
@@ -195,7 +208,8 @@ function render(){
     const gq=encodeURIComponent(p.name+' '+(where||`${p.ll[0].toFixed(5)},${p.ll[1].toFixed(5)}`));
     const tq=encodeURIComponent(p.name+' '+(t['addr:postcode']||t['addr:city']||'London'));
     return `<li data-id="${esc(p.id)}"><span class="dot ${esc(p.type)}"></span><div>
-      <div class="nm">${esc(p.name)}</div><div class="meta">${bits}</div>
+      <div class="nm">${esc(p.name)}${vOf(p)?' <span class="badge">✓ Verified independent</span>':''}</div><div class="meta">${bits}</div>
+      ${vOf(p)?`<div class="vinfo">${esc(vOf(p).owner)} · ${esc(vOf(p).sites)} site${vOf(p).sites>1?'s':''} · Private equity: ${esc(vOf(p).pe)}${vOf(p).note?' · '+esc(vOf(p).note):''} · <a href="${esc(vOf(p).source)}" target="_blank" rel="noopener">Source</a></div>`:''}
       ${t.opening_hours?`<div class="meta">${esc(t.opening_hours)}</div>`:''}
       <div class="go">${['walk','drive','transit'].map(m=>`<a href="${dirUrl(p,m)}" target="_blank" rel="noopener">${{walk:'🚶 Walk',drive:'🚗 Drive',transit:'🚇 Transit'}[m]}</a>`).join('')}</div>
       <div class="acts">
@@ -203,7 +217,7 @@ function render(){
       <a href="https://www.tripadvisor.co.uk/Search?q=${tq}" target="_blank" rel="noopener">Tripadvisor</a>
       ${web&&/^https?:/.test(web)?`<a href="${esc(web)}" target="_blank" rel="noopener">Website</a>`:''}
       <button data-hide="${esc(p.id)}">Hide, it’s a chain</button></div></div></li>`}).join('')
-    :'<li class="empty">No independents found here. Try a bigger distance.</li>';
+    :(verifiedOnly?'<li class="empty">No verified venues here yet. Tap “✓ Verified only” to see unchecked independents.</li>':'<li class="empty">No independents found here. Try a bigger distance.</li>');
 }
 
 function focus(id,pan=true){
@@ -238,6 +252,7 @@ function locate(){
   },{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
 }
 $('#locate').addEventListener('click',locate);
+$('#vonly').addEventListener('click',e=>{verifiedOnly=!verifiedOnly;e.currentTarget.setAttribute('aria-pressed',verifiedOnly);if(center)render()});
 
 $('#where').addEventListener('submit',async e=>{
   e.preventDefault();const q=$('#q').value.trim();if(!q)return;

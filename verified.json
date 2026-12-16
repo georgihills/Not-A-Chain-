@@ -1,0 +1,17 @@
+{
+  "criteria": "Verified independent = (1) owned by its founder(s), a family or individuals, not a corporate group; (2) 3 or fewer premises in total; (3) no private equity or corporate majority stake. Checked by hand against press coverage and public records.",
+  "checked": "2026-12-16",
+  "venues": {
+    "n12638482101": {"name": "Don't Tell Dad", "status": "pass", "owner": "Daniel Land (founder)", "sites": 1, "pe": "None found", "source": "https://jancisrobinson.com/articles/dont-tell-dad-queens-park"},
+    "n4677251727": {"name": "Wired Co.", "status": "pass", "owner": "John Padalino (owner)", "sites": 2, "pe": "None found", "note": "Sister café Cable Co in Kensal Rise", "source": "https://westhampsteadlife.com/?p=18953"},
+    "w65658400": {"name": "Carmel", "status": "pass", "owner": "Josh & Paul Katz and Mattia Bianchi (founders)", "sites": 2, "pe": "None found", "note": "Small founder-run group (Berber & Q team)", "source": "https://www.timeout.com/london/restaurants/carmel"},
+    "w72041480": {"name": "Pyrá", "status": "pass", "owner": "Andrew Dax (restaurateur)", "sites": 1, "pe": "None found", "source": "https://inkl.com/news/pyra-new-greek-and-spanish-restaurant-to-open-in-queen-s-park"},
+    "w473654307": {"name": "Sarracino", "status": "pass", "owner": "Family-run since 2004", "sites": 1, "pe": "None found", "source": "https://shark-chihuahua-68pt.squarespace.com"},
+    "w71218655": {"name": "Bohemia House", "status": "pass", "owner": "Czechoslovak National House; run by a Bohem Brewery co-founder", "sites": 1, "pe": "None found", "note": "CAMRA lists operator as Independent", "source": "https://camra.org.uk/NLD/6135"},
+    "w473654236": {"name": "Quartieri", "status": "pass", "owner": "Tony Carelli with the family behind Pizzeria Trianon (Naples)", "sites": 1, "pe": "None found", "note": "Only London site; linked to a family pizzeria in Naples", "source": "https://www.theupcoming.co.uk/2017/05/23/quartieri-in-kilburn-restaurant-review"},
+    "w75640208": {"name": "Two Twins Tacos", "status": "fail", "owner": "Graham Bradbury (founder)", "sites": 4, "pe": "None found", "note": "4 London sites (Brixton, Notting Hill, Kilburn, Spitalfields) — over the 3-site limit", "source": "https://www.restaurantonline.co.uk/Article/2026/07/22/two-twins-tacos-chooses-spitalfields-for-fourth-london-site/"}
+  },
+  "failed_names": {
+    "pizza pilgrims": "Majority owned by L'Osteria (backed by investment fund McWin) since 2025; 26 sites"
+  }
+}
