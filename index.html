@@ -12,6 +12,7 @@
 <style>
 :root{--red:#e63b2e;--ink:#151312;--mute:#5e5751;--line:#eee8e3;--soft:#f3eee9;--green:#1f6f5c;--blue:#2b5fa8;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{font:16px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:#efe9e1;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
@@ -307,7 +308,7 @@ function render(){
   const kind=filter==='cafe'?'coffee spots':filter==='restaurant'?'places to eat':'independents';
   $('#title').textContent=`${show.length} ${kind} nearby`;
   status(verifiedOnly
-    ?`Ownership checked${base.length>show.length?` · ${base.length-show.length} more not yet checked — tap “✓ Verified” to see them`:''}`
+    ?`Ownership checked${base.length>show.length?` · ${base.length-show.length} more unchecked (tap ✓ Verified)`:''}`
     :`Not chains · ${places.chains||0} chains hidden · ✓ = ownership checked`);
   show.forEach(p=>{
     const v=isVerified(p);
