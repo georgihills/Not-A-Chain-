@@ -3,90 +3,159 @@
 <head>
 <meta charset="utf-8">
 <title>Not A Chain</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Find independent coffee shops and restaurants near you. Chains filtered out.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Find independent cafés and restaurants near you. Chains filtered out, ownership checked.">
 <meta name="theme-color" content="#e63b2e">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141211);--ink:light-dark(#151312,#f3efec);--mute:light-dark(#6b6460,#a59d98);--line:light-dark(#ebe6e3,#2c2725);--card:light-dark(#faf8f7,#1d1a19);--red:#e63b2e;--coffee:#7a4a2a;--food:#1f6f5c}
+:root{--red:#e63b2e;--ink:#151312;--mute:#5e5751;--line:#eee8e3;--soft:#f3eee9;--green:#1f6f5c;--blue:#2b5fa8;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
-button,select,input{font:inherit;font-size:16px}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:#efe9e1;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#map{position:fixed;inset:0;background:#efe9e1}
+.leaflet-top.leaflet-right{top:calc(var(--top) + 124px)}
+.leaflet-control-attribution{font-size:11px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Top bar: search, locate, filter chips */
+.top{position:fixed;z-index:1000;left:0;right:0;top:0;padding:calc(var(--top) + 12px) 12px 0;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.top>*{pointer-events:auto}
+.bar{display:flex;gap:10px}
+.search{flex:1;display:flex;align-items:center;gap:10px;height:52px;padding:0 6px 0 9px;background:#fff;border-radius:26px;box-shadow:0 4px 16px rgba(21,19,18,.15)}
+.logo{flex:none;width:34px;height:34px;border-radius:17px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;text-decoration:line-through;text-decoration-thickness:2px}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;font-weight:500;height:100%}
+.round{flex:none;width:52px;height:52px;border-radius:26px;border:0;background:#fff;box-shadow:0 4px 16px rgba(21,19,18,.15);display:grid;place-items:center;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:18px;border:0;background:#fff;font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(21,19,18,.12);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23151312' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--red);color:#fff;padding:12px 16px calc(10px);padding-top:max(12px,env(safe-area-inset-top))}
-h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.5px}
-h1 s{text-decoration-thickness:4px;text-decoration-color:#151312}
-.tag{margin:2px 0 10px;font-size:15px;opacity:.95}
-.bar{display:flex;gap:8px;flex-wrap:wrap}
-.bar button,.bar select{min-height:44px;border:0;border-radius:22px;padding:0 16px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer}
-.bar button[aria-pressed=true]{background:#fff;color:var(--red);font-weight:600}
-.bar select option{color:#151312}
-form.where{display:flex;gap:8px;margin-top:8px}
-form.where input{flex:1;min-height:44px;border:0;border-radius:22px;padding:0 16px}
-form.where button{min-height:44px;border:0;border-radius:22px;padding:0 16px;background:#151312;color:#fff;font-weight:600}
-:focus-visible{outline:3px solid #151312;outline-offset:2px}
-</style>
-<header>
-  <h1>Not A <s>Chain</s></h1>
-  <p class="tag">Independent cafés &amp; restaurants near you. 3 sites or fewer.</p>
-  <div class="bar" role="group" aria-label="Filters">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="cafe" aria-pressed="false">Coffee</button>
-    <button data-f="restaurant" aria-pressed="false">Food</button>
-    <select id="radius" aria-label="Distance">
-      <option value="500">500 m</option>
-      <option value="1000" selected>1 km</option>
-      <option value="2000">2 km</option>
-    </select>
-    <button id="locate" aria-pressed="false">📍 Near me</button>
-    <button id="vonly" aria-pressed="true">✓ Verified only</button>
+<div id="map" aria-label="Map"></div>
+
+<header class="top">
+  <div class="bar">
+    <form class="search" id="where" role="search">
+      <span class="logo" aria-hidden="true">NC</span>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="postal-code" placeholder="Search a postcode or area" aria-label="Search a postcode or area">
+    </form>
+    <button class="round" id="locate" aria-label="Use my location">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e63b2e" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#e63b2e"/></svg>
+    </button>
   </div>
-  <form class="where" id="where">
-    <input id="q" placeholder="Or type a postcode or area" autocomplete="postal-code" aria-label="Postcode or area">
-    <button>Go</button>
-  </form>
+  <div class="chips" role="group" aria-label="Filters">
+    <button class="chip" id="vonly" aria-pressed="true">✓ Verified</button>
+    <button class="chip" data-f="cafe" aria-pressed="false">Coffee</button>
+    <button class="chip" data-f="restaurant" aria-pressed="false">Food</button>
+    <button class="chip" id="opennow" aria-pressed="false">Open now</button>
+    <button class="chip" id="savedonly" aria-pressed="false">♥ Saved</button>
+    <select class="chip" id="radius" aria-label="Distance"><option value="500">500 m</option><option value="1000" selected>1 km</option><option value="2000">2 km</option></select>
+  </div>
 </header>
 
 <style>
-main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
-#map{background:var(--line)}
-.status{padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+/* Bottom sheet */
+#sheet{position:fixed;z-index:1000;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(21,19,18,.15);display:flex;flex-direction:column;height:44vh;transition:height .25s ease;max-width:720px;margin:0 auto}
+#sheet.full{height:calc(100% - var(--top) - 122px)}
+#sheet.det{height:72vh}
+.grab{flex:none;height:26px;border:0;background:none;cursor:grab;display:grid;place-items:center;width:100%}
+.grab::before{content:"";width:40px;height:5px;border-radius:3px;background:#d6cec7}
+.scroll{flex:1;overflow-y:auto;padding:0 16px calc(var(--bot) + 16px);-webkit-overflow-scrolling:touch}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.head h1{margin:0;font-size:21px;line-height:1.2;font-weight:800}
+.head a{flex:none;font-size:14px;font-weight:600}
+.status{margin:4px 0 6px;font-size:14px;color:var(--mute)}
 .status b{color:var(--ink)}
-#list{list-style:none;margin:0;padding:0 0 env(safe-area-inset-bottom)}
-#list li{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer}
-#list li.on{background:var(--card)}
-.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px}
-.cafe{background:var(--coffee)}.restaurant{background:var(--food)}
-.nm{font-weight:600;font-size:17px}
-.meta{font-size:14px;color:var(--mute)}
-.go{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.go a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
-.acts{display:flex;gap:14px;margin-top:6px;font-size:14px;flex-wrap:wrap}
-.acts a,.acts button{color:var(--red);background:none;border:0;padding:0;min-height:32px;cursor:pointer;font-weight:600;text-decoration:none}
-.badge{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:#1f6f5c;border-radius:10px;padding:2px 8px;vertical-align:2px}
-.badge.ch{background:#2b5fa8}
-.vinfo{font-size:13px;color:var(--mute);margin-top:4px}.vinfo a{color:var(--red)}
-.pin.ok{outline:3px solid #ffd23f}
-.empty{padding:32px 16px;color:var(--mute);text-align:center}
-.pin{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.me{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 6px rgba(230,59,46,.25)}
-.leaflet-popup-content{font:15px/1.4 Archivo,system-ui,sans-serif}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin:10px 0;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#list{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.row.on{background:#fbf7f3}
+.tile{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+.t-cafe{background:#f6e3d6;color:#7a4a2a}.t-food{background:#dcefe7;color:var(--green)}.t-pizza{background:#fbe6c9;color:#a5620f}
+.rmain{flex:1;display:flex;flex-direction:column;gap:3px}
+.rname{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700}
+.rname span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmeta{font-size:14px;color:var(--mute)}
+.open{color:var(--green);font-weight:600}.closed{color:#a3352b;font-weight:600}
+.badge{flex:none;font-size:11px;font-weight:600;color:#fff;border-radius:9px;padding:2px 7px;white-space:nowrap}
+.b-v{background:var(--green)}.b-c{background:var(--blue)}
+.chev{flex:none;color:#9a918a}
+.empty{padding:20px 0;color:var(--mute);font-size:15px}
 </style>
-<main>
-  <div id="map" aria-label="Map"></div>
-  <section style="overflow:auto">
-    <div class="status" id="status">Tap <b>Near me</b> or enter a postcode to start.</div>
-    <ul id="list"></ul>
-    <p class="meta" style="padding:16px">Data © OpenStreetMap contributors. “Verified independent” = checked by hand: founder, family or individually owned, 3 sites or fewer, no private equity or corporate majority. “Ownership checked” = Companies House shows the matching company is owned by individuals, not a corporate group; London is being checked in batches. Other places are filtered for chains automatically, so the odd one may slip through — tap “Hide, it’s a chain” to remove it on this device.</p>
-  </section>
-</main>
+<section id="sheet" aria-label="Results">
+  <button class="grab" id="grab" aria-label="Expand or collapse the list"></button>
+  <div class="scroll" id="scroll">
+    <div id="listview">
+      <div class="head"><h1 id="title">Independent cafés &amp; restaurants</h1><a href="#how">How we check</a></div>
+      <p class="status" id="status">Only places that aren’t chains, with ownership checked.</p>
+      <button class="cta" id="start">Show places near me</button>
+      <ul id="list"></ul>
+    </div>
+    <div id="detail" hidden></div>
+  </div>
+</section>
+
+<style>
+/* Venue detail */
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ibtn{width:44px;height:44px;border-radius:22px;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer}
+.ibtn[aria-pressed=true] svg{fill:var(--red)}
+.dname{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 12px;font-size:14px;color:var(--mute)}
+.go{display:flex;gap:8px;margin-bottom:14px}
+.go a{flex:1;height:52px;border-radius:14px;background:var(--soft);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:15px;line-height:1.15}
+.go a:first-child{flex:1.4;background:var(--red);color:#fff;font-weight:700}
+.go small{font-size:12px;font-weight:500}
+.why{border-radius:16px;padding:14px 16px;margin-bottom:6px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.why b{font-size:15px}
+.why-c{background:#eef3fa;color:#24344a}.why-c b,.why-c a{color:#1d4a85}
+.why-v{background:#e9f4ef;color:#1f3a31}.why-v b,.why-v a{color:var(--green)}
+.why-n{background:var(--soft);color:#3d3833}
+.links{display:flex;flex-direction:column}
+.links>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
+.links .hrs{font-size:14px;font-weight:400;color:var(--mute);text-align:right}
+.report{display:block;margin:16px auto 4px;border:0;background:none;font-size:13px;color:var(--mute);text-decoration:underline;cursor:pointer}
+/* Pins */
+.pin{width:30px;height:30px;border-radius:15px 15px 15px 3px;background:var(--red);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(21,19,18,.28);transform:rotate(-45deg)}
+.pin svg{transform:rotate(45deg)}
+.pin.u{background:#fff;border-color:#9a918a;width:22px;height:22px}
+.pin.sel{width:40px;height:40px;border-radius:20px 20px 20px 4px}
+.me{width:20px;height:20px;border-radius:10px;background:#2b7bf0;border:4px solid #fff;box-shadow:0 0 0 9px rgba(43,123,240,.2)}
+</style>
+
+<style>
+/* How we check */
+#how{position:fixed;inset:0;z-index:2000;background:#fff;overflow-y:auto}
+#how .hero{background:var(--red);color:#fff;padding:calc(var(--top) + 16px) 20px 24px;display:flex;flex-direction:column;gap:12px}
+#how .back{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+#how h2{margin:0;font-size:34px;line-height:1.05;font-weight:800}
+#how p{margin:0}
+#how .lvl{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);max-width:720px}
+#how .lvl .badge{font-size:12px;padding:4px 9px;margin-top:2px}
+#how .lvl b{display:block;margin-bottom:4px}
+#how .lvl span.t{font-size:14px;color:var(--mute);line-height:1.45}
+#how .note{margin:16px 20px;padding:16px;border-radius:16px;background:#f6f1ec;font-size:14px;line-height:1.45;color:#3d3833;max-width:680px}
+#how small{display:block;margin:0 20px calc(var(--bot) + 24px);font-size:12px;color:#6b645e;line-height:1.4}
+</style>
+<div id="how" hidden>
+  <div class="hero">
+    <a class="back" href="#" aria-label="Back to map"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <h2>How we check</h2>
+    <p>Every place passes at least one of three checks. The badge tells you which.</p>
+  </div>
+  <div class="lvl"><span class="badge b-v">✓ Verified</span><div><b>Checked by hand</b><span class="t">Founder, family or individually owned. 3 sites or fewer. No private equity or corporate majority. The source is linked on each place.</span></div></div>
+  <div class="lvl"><span class="badge b-c">✓ Checked</span><div><b>Ownership checked</b><span class="t">Companies House shows the company behind it is owned by individuals, not a corporate group. Matched by name, postcode area and business type, and re-checked every 6 months.</span></div></div>
+  <div class="lvl"><span class="badge" style="background:#ece6e0;color:var(--ink)">Not a chain</span><div><b>3 sites or fewer</b><span class="t">Not a known brand, and no more than 3 places with its name across London. Ownership not yet confirmed. Shown when you switch off “✓ Verified”.</span></div></div>
+  <div class="note"><b>Spotted a chain?</b><br>Open the place and tap “Think this is a chain? Hide it”. It disappears on your phone.</div>
+  <small>Map data © OpenStreetMap contributors. Ownership data from Companies House. Postcodes and registered names from the Food Standards Agency’s hygiene ratings. Walking times are estimates.</small>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -94,40 +163,80 @@ main{flex:1;display:grid;grid-template-rows:minmax(240px,45vh) 1fr;min-height:0}
 const OVERPASS=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const WIDE=15000, MAX_SITES=3;
 // Known UK multi-site chains (more than 3 sites) that OpenStreetMap often doesn't tag as brands.
-const KNOWN_CHAINS=`pizza pilgrims|franco manca|honest burgers|gails|gail's bakery|joe & the juice|black sheep coffee|caffe nero|caffè nero|costa|starbucks|pret|pret a manger|leon|itsu|wasabi|wagamama|nandos|nando's|pizza express|pizzaexpress|zizzi|ask italian|prezzo|bella italia|cote|côte|dishoom|flat iron|patty & bun|byron|five guys|gbk|gourmet burger kitchen|bills|bill's|carluccio's|the breakfast club|megan's|farmer j|tortilla|chipotle|wahaca|yo sushi|yo! sushi|hare & tortoise|rosa's thai|busaba|giraffe|homeslice|rudy's|mildreds|bone daddies|shake shack|wingstop|popeyes|german doner kebab|burger king|mcdonald's|kfc|subway|greggs|eat|paul|ole & steen|ole and steen|grind|department of coffee and social affairs|watch house|knoops|blank street|coffee island|puccino's|harris + hoole|soho coffee|boston tea party|caffe concerto|côte brasserie|cote brasserie|the real greek|turtle bay|las iguanas|tgi fridays|frankie & benny's|harvester|toby carvery|côte brasserie|bao|kricket|hoppers|pizza union|crosstown|el pastor|gaucho|hawksmoor|blacklock|polpo|pho|banh mi bay|tossed|abokado|chop'd|vital ingredient|benugo|gordon ramsay street pizza|côte|las iguanas|cosy club|loungers|wildwood|côte|caffè concerto|patisserie valerie|le pain quotidien|bread ahead|crussh|redemption roasters|gentlemen baristas|the gentlemen baristas|notes|workshop coffee|origin coffee|taylor st baristas|beany green|daisy green|farmer j|mowgli|bundobust`.split('|');
-const isKnownChain=n=>KNOWN_CHAINS.some(c=>{const k=norm(c);return n===k||(k.length>=6&&n.startsWith(k))});
+const KNOWN_CHAINS=`pizza pilgrims|franco manca|honest burgers|gails|gail's bakery|joe & the juice|black sheep coffee|caffe nero|caffè nero|costa|starbucks|pret|pret a manger|leon|itsu|wasabi|wagamama|nandos|nando's|pizza express|pizzaexpress|zizzi|ask italian|prezzo|bella italia|cote|côte|dishoom|flat iron|patty & bun|byron|five guys|gbk|gourmet burger kitchen|bills|bill's|carluccio's|the breakfast club|megan's|farmer j|tortilla|chipotle|wahaca|yo sushi|yo! sushi|hare & tortoise|rosa's thai|busaba|giraffe|homeslice|rudy's|mildreds|bone daddies|shake shack|wingstop|popeyes|german doner kebab|burger king|mcdonald's|kfc|subway|greggs|eat|paul|ole & steen|ole and steen|grind|department of coffee and social affairs|watch house|knoops|blank street|coffee island|puccino's|harris + hoole|soho coffee|boston tea party|caffe concerto|cote brasserie|the real greek|turtle bay|las iguanas|tgi fridays|frankie & benny's|harvester|toby carvery|bao|kricket|hoppers|pizza union|crosstown|el pastor|gaucho|hawksmoor|blacklock|polpo|pho|banh mi bay|tossed|abokado|chop'd|vital ingredient|benugo|gordon ramsay street pizza|cosy club|loungers|wildwood|caffè concerto|patisserie valerie|le pain quotidien|bread ahead|crussh|redemption roasters|gentlemen baristas|the gentlemen baristas|notes|workshop coffee|origin coffee|taylor st baristas|beany green|daisy green|mowgli|bundobust`.split('|');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let hidden=new Set();try{hidden=new Set(JSON.parse(localStorage.getItem('nac-hidden')||'[]'))}catch(e){}
-const saveHidden=()=>{try{localStorage.setItem('nac-hidden',JSON.stringify([...hidden]))}catch(e){}};
+const norm=n=>n.toLowerCase().replace(/\s*[-–(|@].*$/,'').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
+const isKnownChain=n=>KNOWN_CHAINS.some(c=>{const k=norm(c);return n===k||(k.length>=6&&n.startsWith(k))});
+const store=(k,v)=>{try{if(v===undefined)return new Set(JSON.parse(localStorage.getItem(k)||'[]'));localStorage.setItem(k,JSON.stringify([...v]))}catch(e){return new Set()}};
+const hidden=store('nac-hidden'),saved=store('nac-saved');
 
-const map=L.map('map',{zoomControl:false}).setView([51.5072,-0.1276],13);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const ICON={
+  cafe:'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>',
+  food:'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2.5 5-1 8h2v10"/></svg>',
+  pizza:'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 20h18z"/><circle cx="10" cy="14" r="1.2"/><circle cx="14" cy="11" r="1.2"/><circle cx="13" cy="16" r="1.2"/></svg>'};
+const kindOf=p=>/pizza/i.test(p.tags.cuisine||'')?'pizza':p.type==='cafe'?'cafe':'food';
+const pinIcon=k=>ICON[k].replace('width="22" height="22"','width="14" height="14"').replace('stroke="currentColor"','stroke="#fff" stroke-width="2.6"');
+
+const map=L.map('map',{zoomControl:false,attributionControl:false}).setView([51.5145,-0.13],14);
+L.control.attribution({position:'topright',prefix:false}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const layer=L.layerGroup().addTo(map);
-let meMarker=null,ring=null,center=null,places=[],filter='all',markers={},verifiedOnly=true;
-// Hand-checked ownership results (verified.json): pass = verified independent, fail = excluded.
-let V={venues:{},failed_names:{}};
+let meMarker=null,center=null,places=[],filter=null,markers={},verifiedOnly=true,openOnly=false,savedOnly=false,current=null;
+
+// Hand-checked results (verified.json) and the Companies House strict check (ch.json).
+let V={venues:{},failed_names:{}},CH={venues:{}};
 fetch('verified.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d){V=d;if(center)render()}}).catch(()=>{});
-const vOf=p=>V.venues[p.id];
-// Companies House strict check (ch.json): owners are all individuals, matched by name + postcode area + food-business SIC code.
-let CH={venues:{}};
 fetch('ch.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d){CH=d;if(center)render()}}).catch(()=>{});
+const vOf=p=>V.venues[p.id];
 const chOf=p=>CH.venues[p.id];
 const isVerified=p=>(vOf(p)&&vOf(p).status==='pass')||!!chOf(p);
 const failsCheck=p=>(vOf(p)&&vOf(p).status==='fail')||!!V.failed_names[p.name.toLowerCase()];
+const badge=p=>vOf(p)&&vOf(p).status==='pass'?'<span class="badge b-v">✓ Verified</span>':chOf(p)?'<span class="badge b-c">✓ Checked</span>':'';
 
 const status=t=>$('#status').innerHTML=t;
-const norm=n=>n.toLowerCase().replace(/\s*[-–(|@].*$/,'').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
 const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const walkMin=m=>Math.max(1,Math.round(m*1.3/80));
-// Opens turn-by-turn directions in Apple Maps on iPhone/iPad, Google Maps elsewhere.
+// Directions open in Apple Maps on iPhone/iPad, Google Maps elsewhere.
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const dirUrl=(p,m)=>{const d=`${p.ll[0]},${p.ll[1]}`;return IOS
   ?`https://maps.apple.com/?daddr=${d}&q=${encodeURIComponent(p.name)}&dirflg=${{walk:'w',drive:'d',transit:'r'}[m]}`
   :`https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=${{walk:'walking',drive:'driving',transit:'transit'}[m]}`};
-const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 
-// Try each server in turn; a server counts as failed if it errors, times out, or returns an error page instead of data.
+// Opening hours (OpenStreetMap format, common cases): returns {open, text} or null if unknown.
+const DAYS=['Mo','Tu','We','Th','Fr','Sa','Su'];
+function parseHours(oh){
+  if(!oh)return null;
+  if(oh.trim()==='24/7')return Array(7).fill([[0,1440]]);
+  const week=Array(7).fill(null);
+  for(let rule of oh.split(';')){
+    rule=rule.trim();if(!rule)continue;
+    const m=rule.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?,?\s*)+)?\s*(.+)$/);
+    if(!m)return null;
+    let days=[0,1,2,3,4,5,6];
+    if(m[1]){days=[];for(const seg of m[1].split(',').map(s=>s.trim()).filter(Boolean)){const [a,b]=seg.split('-').map(d=>DAYS.indexOf(d));if(a<0)return null;if(b==null||isNaN(b)){days.push(a)}else{for(let i=a;;i=(i+1)%7){days.push(i);if(i===b)break}}}}
+    const t=m[2].trim();
+    let ranges=[];
+    if(!/^(off|closed)$/i.test(t)){
+      for(const r of t.split(',')){const x=r.trim().match(/^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/);if(!x)return null;ranges.push([+x[1]*60+ +x[2],+x[3]*60+ +x[4]])}
+    }
+    for(const d of days)week[d]=ranges;
+  }
+  return week.map(r=>r||[]);
+}
+const hhmm=m=>{m%=1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function openState(p,now=new Date()){
+  if(p._h===undefined)p._h=parseHours(p.tags.opening_hours);
+  const w=p._h;if(!w)return null;
+  const d=(now.getDay()+6)%7,t=now.getHours()*60+now.getMinutes();
+  for(const [a,b] of w[d]){const end=b<=a?b+1440:b;if(t>=a&&t<end)return{open:true,text:'Open until '+hhmm(end)}}
+  for(const [a,b] of w[(d+6)%7]){if(b<=a&&t<b)return{open:true,text:'Open until '+hhmm(b)}}
+  const next=w[d].map(r=>r[0]).filter(a=>a>t).sort((x,y)=>x-y)[0];
+  return{open:false,text:next!=null?'Opens '+hhmm(next):'Closed now'};
+}
+const hoursHtml=p=>{const s=openState(p);return s?`<span class="${s.open?'open':'closed'}">${s.text}</span>`:''};
+
+// Try each live server in turn (used outside London only).
 async function overpass(q,kind,ms,servers=OVERPASS){
   let err;
   for(const u of servers){
@@ -144,20 +253,30 @@ async function overpass(q,kind,ms,servers=OVERPASS){
   throw err;
 }
 
-// London data stored with the app (refreshed weekly by GitHub Actions). Outside London, the live servers are used.
+// London data stored with the app (refreshed weekly).
 let dataP=null;
 const loadData=()=>dataP||(dataP=fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
 const inBox=(bb,lat,lon)=>{const [s,w,n,e]=bb.split(',').map(Number);return lat>=s&&lat<=n&&lon>=w&&lon<=e};
 loadData();
 
+// ---- Bottom sheet ----
+const sheet=$('#sheet');
+const setSheet=s=>{sheet.classList.toggle('full',s==='full');sheet.classList.toggle('det',s==='det')};
+$('#grab').addEventListener('click',()=>setSheet(sheet.classList.contains('full')||sheet.classList.contains('det')?'peek':'full'));
+let y0=null;
+$('#grab').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+$('#grab').addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(dy<-30)setSheet('full');else if(dy>30)setSheet('peek')});
+const sheetPx=()=>sheet.getBoundingClientRect().height;
+const fitTo=b=>map.fitBounds(b,{paddingTopLeft:[16,130],paddingBottomRight:[16,sheetPx()+16]});
+
 async function search(lat,lon){
-  center=[lat,lon];
+  center=[lat,lon];closeDetail();
   const R=+$('#radius').value;
-  if(meMarker)meMarker.remove();if(ring)ring.remove();
-  meMarker=L.marker(center,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]})}).addTo(map);
-  ring=L.circle(center,{radius:R,color:'#e63b2e',weight:1,fillOpacity:.04}).addTo(map);
-  map.fitBounds(ring.getBounds(),{padding:[10,10]});
-  status('Finding cafés and restaurants…');$('#list').innerHTML='';layer.clearLayers();
+  if(meMarker)meMarker.remove();
+  meMarker=L.marker(center,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20]}),keyboard:false,interactive:false}).addTo(map);
+  fitTo(L.latLng(lat,lon).toBounds(R*2));
+  $('#start').hidden=true;
+  status('Finding independents…');$('#list').innerHTML='';layer.clearLayers();
   try{
     const ds=await loadData();
     if(ds&&inBox(ds.bbox,lat,lon)){
@@ -169,101 +288,138 @@ async function search(lat,lon){
       places.chains=chains;render();return;
     }
     const data=await overpass(`[out:json][timeout:25];nwr["amenity"~"^(cafe|restaurant)$"]["name"](around:${R},${lat},${lon});out center tags;`,'json',20000);
-    let all=data.elements.map(e=>({id:e.type[0]+e.id,name:e.tags.name,type:e.tags.amenity,tags:e.tags,ll:[e.lat??e.center.lat,e.lon??e.center.lon]}));
+    const all=data.elements.map(e=>({id:e.type[0]+e.id,name:e.tags.name,type:e.tags.amenity,tags:e.tags,ll:[e.lat??e.center.lat,e.lon??e.center.lon]}));
     all.forEach(p=>p.d=dist(center,p.ll));
-    status(`Checking ${all.length} places for chains…`);
-    const counts={};
-    // Light wide check: only look up the names found nearby, across a ~15 km box.
-    const rx=[...new Set(all.map(p=>p.name.replace(/\s*[-–(|@].*$/,'').trim()))].map(n=>n.replace(/[.*+?^${}()|[\]\\"]/g,'\\$&')).join('|');
-    const dLat=WIDE/111000,dLon=WIDE/(111000*Math.cos(lat*Math.PI/180));
-    const bb=`${lat-dLat},${lon-dLon},${lat+dLat},${lon+dLon}`;
-    const csv=rx?await overpass(`[out:csv(name;false)][timeout:30][bbox:${bb}];nwr["name"~"^(the )?(${rx})",i]["amenity"~"^(cafe|restaurant|fast_food|pub|bar)$"];out tags;`,'csv',10000,OVERPASS.slice(0,1)).catch(()=>null):'';
-    const wideNames=(csv||all.map(p=>p.name).join('\n')).split('\n').map(norm).filter(Boolean);
-    // A site counts as a branch if its name starts with this place's name (e.g. "Pizza Pilgrims Kings Cross").
-    const branches=n=>{if(counts[n]==null)counts[n]=wideNames.filter(w=>w===n||(n.length>=6&&w.startsWith(n))).length;return counts[n]};
     let chains=0;
-    places=all.filter(p=>{
-      const t=p.tags,c=Math.max(1,branches(norm(p.name)));
-      const chain=t['brand:wikidata']||t['brand:wikipedia']||isKnownChain(norm(p.name))||c>MAX_SITES;
-      if(chain)chains++;
-      p.sites=c;return !chain;
-    }).sort((a,b)=>a.d-b.d);
-    places.chains=chains;places.wideOk=csv!==null;
-    render();
-  }catch(e){status('Couldn’t reach the map data service. Check your connection and try again.');console.error(e)}
+    places=all.filter(p=>{const t=p.tags,chain=t['brand:wikidata']||t['brand:wikipedia']||isKnownChain(norm(p.name));if(chain)chains++;return !chain}).sort((a,b)=>a.d-b.d);
+    places.chains=chains;render();
+  }catch(e){status('Couldn’t load places. Check your connection and try again.');console.error(e)}
+}
+
+function visible(){
+  const base=places.filter(p=>!hidden.has(p.id)&&!failsCheck(p)&&(!filter||p.type===filter)&&(!openOnly||(openState(p)||{}).open)&&(!savedOnly||saved.has(p.id)));
+  return{base,show:verifiedOnly?base.filter(isVerified):base};
 }
 
 function render(){
   layer.clearLayers();markers={};
-  const base=places.filter(p=>!hidden.has(p.id)&&!failsCheck(p)&&(filter==='all'||p.type===filter));
-  const show=verifiedOnly?base.filter(isVerified):base;
-  const kind=filter==='cafe'?'cafés':filter==='restaurant'?'restaurants':'places';
+  const {base,show}=visible();
+  const kind=filter==='cafe'?'coffee spots':filter==='restaurant'?'places to eat':'independents';
+  $('#title').textContent=`${show.length} ${kind} nearby`;
   status(verifiedOnly
-    ?`<b>${show.length} verified</b> ${kind} · ${base.length-show.length} not yet checked (tap “✓ Verified only” to see them)`
-    :`<b>${show.length} independent</b> ${kind} (✓ = verified) · ${places.chains||0} chains hidden`);
+    ?`Ownership checked${base.length>show.length?` · ${base.length-show.length} more not yet checked — tap “✓ Verified” to see them`:''}`
+    :`Not chains · ${places.chains||0} chains hidden · ✓ = ownership checked`);
   show.forEach(p=>{
-    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.type}${isVerified(p)?' ok':''}"></div>`,iconSize:[16,16]})}).addTo(layer);
-    m.bindPopup(`<b>${esc(p.name)}</b><br>${fmt(p.d)} away · ~${walkMin(p.d)} min walk<br><a href="${dirUrl(p,'walk')}" target="_blank" rel="noopener">Walk here</a> · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.ll[0].toFixed(5)+','+p.ll[1].toFixed(5))}" target="_blank" rel="noopener">Reviews &amp; photos</a>`);
-    m.on('click',()=>focus(p.id,false));
+    const v=isVerified(p);
+    const m=L.marker(p.ll,{title:p.name,icon:L.divIcon({className:'',html:`<div class="pin${v?'':' u'}">${v?pinIcon(kindOf(p)):''}</div>`,iconSize:v?[30,30]:[22,22],iconAnchor:v?[15,36]:[11,26]})}).addTo(layer);
+    m.on('click',()=>openDetail(p.id,false));
     markers[p.id]=m;
   });
   $('#list').innerHTML=show.length?show.map(p=>{
-    const t=p.tags,bits=[p.type==='cafe'?'Café':'Restaurant',t.cuisine&&t.cuisine.replace(/[_;]/g,' '),fmt(p.d)+' · ~'+walkMin(p.d)+' min walk'].filter(Boolean).map(esc).join(' · ');
-    const web=t.website||t['contact:website'];
-    const where=[t['addr:street'],t['addr:postcode']||t['addr:city']].filter(Boolean).join(' ');
-    const gq=encodeURIComponent(p.name+' '+(where||`${p.ll[0].toFixed(5)},${p.ll[1].toFixed(5)}`));
-    const tq=encodeURIComponent(p.name+' '+(t['addr:postcode']||t['addr:city']||'London'));
-    return `<li data-id="${esc(p.id)}"><span class="dot ${esc(p.type)}"></span><div>
-      <div class="nm">${esc(p.name)}${vOf(p)?' <span class="badge">✓ Verified independent</span>':chOf(p)?' <span class="badge ch">✓ Ownership checked</span>':''}</div><div class="meta">${bits}</div>
-      ${!vOf(p)&&chOf(p)?`<div class="vinfo">Owned by individuals, not a corporate group, per Companies House (${esc(chOf(p).co)}) · <a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(chOf(p).no)}" target="_blank" rel="noopener">Company record</a></div>`:''}
-      ${vOf(p)?`<div class="vinfo">${esc(vOf(p).owner)} · ${esc(vOf(p).sites)} site${vOf(p).sites>1?'s':''} · Private equity: ${esc(vOf(p).pe)}${vOf(p).note?' · '+esc(vOf(p).note):''} · <a href="${esc(vOf(p).source)}" target="_blank" rel="noopener">Source</a></div>`:''}
-      ${t.opening_hours?`<div class="meta">${esc(t.opening_hours)}</div>`:''}
-      <div class="go">${['walk','drive','transit'].map(m=>`<a href="${dirUrl(p,m)}" target="_blank" rel="noopener">${{walk:'🚶 Walk',drive:'🚗 Drive',transit:'🚇 Transit'}[m]}</a>`).join('')}</div>
-      <div class="acts">
-      <a href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">Google reviews</a>
-      <a href="https://www.tripadvisor.co.uk/Search?q=${tq}" target="_blank" rel="noopener">Tripadvisor</a>
-      ${web&&/^https?:/.test(web)?`<a href="${esc(web)}" target="_blank" rel="noopener">Website</a>`:''}
-      <button data-hide="${esc(p.id)}">Hide, it’s a chain</button></div></div></li>`}).join('')
-    :(verifiedOnly?'<li class="empty">No verified venues here yet. Tap “✓ Verified only” to see unchecked independents.</li>':'<li class="empty">No independents found here. Try a bigger distance.</li>');
+    const k=kindOf(p),cuisine=(p.tags.cuisine||'').split(/[;,]/)[0].replace(/_/g,' ');
+    const what=cuisine?cuisine[0].toUpperCase()+cuisine.slice(1):(p.type==='cafe'?'Café':'Restaurant');
+    const h=hoursHtml(p);
+    return `<li><button class="row" data-id="${esc(p.id)}"><span class="tile t-${k==='cafe'?'cafe':k==='pizza'?'pizza':'food'}">${ICON[k]}</span>
+      <span class="rmain"><span class="rname"><span>${esc(p.name)}</span>${badge(p)}</span>
+      <span class="rmeta">${esc(what)} · ${walkMin(p.d)} min walk${h?' · '+h:''}</span></span>
+      <svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></li>`}).join('')
+    :`<li class="empty">${savedOnly?'No saved places here yet. Open a place and tap ♥ to save it.':openOnly?'Nothing open right now that we know the hours of. Try switching off “Open now”.':verifiedOnly?'No checked places here yet. Tap “✓ Verified” to see all independents, or try 2 km.':'No independents found here. Try 2 km.'}</li>`;
 }
 
-function focus(id,pan=true){
-  document.querySelectorAll('#list li').forEach(li=>li.classList.toggle('on',li.dataset.id===id));
-  const m=markers[id];if(!m)return;
-  if(pan){map.setView(m.getLatLng(),Math.max(map.getZoom(),16));m.openPopup()}
-  else document.querySelector(`#list li[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});
+// ---- Venue detail ----
+function openDetail(id,pan=true){
+  const p=places.find(x=>x.id===id);if(!p)return;
+  current=p;
+  Object.values(markers).forEach(m=>m.getElement()?.firstElementChild?.classList.remove('sel'));
+  markers[id]?.getElement()?.firstElementChild?.classList.add('sel');
+  const t=p.tags,v=vOf(p),c=chOf(p);
+  const what=(t.cuisine||'').split(/[;,]/)[0].replace(/_/g,' ')||(p.type==='cafe'?'Café':'Restaurant');
+  const street=t['addr:street']||'';
+  const web=t.website&&/^https?:/.test(t.website)?t.website:'';
+  const where=[t['addr:street'],t['addr:postcode']||t['addr:city']].filter(Boolean).join(' ');
+  const gq=encodeURIComponent(p.name+' '+(where||`${p.ll[0].toFixed(5)},${p.ll[1].toFixed(5)}`));
+  const tq=encodeURIComponent(p.name+' '+(t['addr:postcode']||t['addr:city']||'London'));
+  const why=v&&v.status==='pass'
+    ?`<div class="why why-v"><b>Why it’s on Not A Chain</b>Checked by hand: ${esc(v.owner)}. ${esc(v.sites)} site${v.sites>1?'s':''}. Private equity: ${esc(v.pe)}.${v.note?' '+esc(v.note)+'.':''}<a href="${esc(v.source)}" target="_blank" rel="noopener">See the source →</a></div>`
+    :c?`<div class="why why-c"><b>Why it’s on Not A Chain</b>Companies House shows ${esc(c.co)} is owned by individuals, not a corporate group. No more than 3 places with this name in London.<a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(c.no)}" target="_blank" rel="noopener">View company record →</a></div>`
+    :`<div class="why why-n"><b>Not a chain</b>No more than 3 places with this name in London, and not a known brand. We haven’t confirmed who owns it yet.</div>`;
+  $('#detail').innerHTML=`
+    <div class="dtop">
+      <button class="ibtn" id="back" aria-label="Back to list"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151312" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span style="display:flex;gap:8px">
+        <button class="ibtn" id="save" aria-label="Save" aria-pressed="${saved.has(p.id)}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e63b2e" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <button class="ibtn" id="share" aria-label="Share"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151312" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg></button>
+      </span>
+    </div>
+    <h2 class="dname">${esc(p.name)}</h2>
+    <div class="dmeta">${badge(p)}<span>${esc(what[0].toUpperCase()+what.slice(1))}${street?' · '+esc(street):''}</span>${hoursHtml(p)}</div>
+    <div class="go">
+      <a href="${dirUrl(p,'walk')}" target="_blank" rel="noopener">Walk<small>${walkMin(p.d)} min</small></a>
+      <a href="${dirUrl(p,'drive')}" target="_blank" rel="noopener">Drive</a>
+      <a href="${dirUrl(p,'transit')}" target="_blank" rel="noopener">Transit</a>
+    </div>
+    ${why}
+    <div class="links">
+      ${t.opening_hours?`<div><span>Hours</span><span class="hrs">${esc(t.opening_hours)}</span></div>`:''}
+      <a href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">Google reviews &amp; photos<span aria-hidden="true">↗</span></a>
+      <a href="https://www.tripadvisor.co.uk/Search?q=${tq}" target="_blank" rel="noopener">Tripadvisor<span aria-hidden="true">↗</span></a>
+      ${web?`<a href="${esc(web)}" target="_blank" rel="noopener">Website<span aria-hidden="true">↗</span></a>`:''}
+    </div>
+    <button class="report" id="report">Think this is a chain? Hide it</button>`;
+  $('#listview').hidden=true;$('#detail').hidden=false;$('#scroll').scrollTop=0;
+  setSheet('det');
+  if(pan)setTimeout(()=>map.setView(p.ll,Math.max(map.getZoom(),16)),0);
+  setTimeout(()=>map.panInside(p.ll,{paddingTopLeft:[16,130],paddingBottomRight:[16,sheetPx()+16]}),280);
 }
-
-$('#list').addEventListener('click',e=>{
-  const h=e.target.closest('[data-hide]');
-  if(h){hidden.add(h.dataset.hide);saveHidden();render();return}
-  if(e.target.closest('a'))return;
-  const li=e.target.closest('li[data-id]');if(li)focus(li.dataset.id);
+function closeDetail(){
+  current=null;$('#detail').hidden=true;$('#listview').hidden=false;
+  Object.values(markers).forEach(m=>m.getElement()?.firstElementChild?.classList.remove('sel'));
+  if(sheet.classList.contains('det'))setSheet('peek');
+}
+$('#detail').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||!current)return;
+  if(b.id==='back')closeDetail();
+  if(b.id==='save'){saved.has(current.id)?saved.delete(current.id):saved.add(current.id);store('nac-saved',saved);b.setAttribute('aria-pressed',saved.has(current.id))}
+  if(b.id==='share'){
+    const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(current.name+' '+current.ll.join(','))}`;
+    try{if(navigator.share)await navigator.share({title:current.name,text:`${current.name} — found on Not A Chain`,url});else{await navigator.clipboard.writeText(url);b.setAttribute('aria-label','Link copied')}}catch(err){}
+  }
+  if(b.id==='report'){hidden.add(current.id);store('nac-hidden',hidden);closeDetail();render()}
 });
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)openDetail(r.dataset.id)});
+
+// ---- Filters ----
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
-  filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+  filter=filter===b.dataset.f?null:b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));
+  closeDetail();if(center)render();
 }));
+const toggle=(id,fn)=>$(id).addEventListener('click',e=>{const on=fn();e.currentTarget.setAttribute('aria-pressed',on);closeDetail();if(center)render()});
+toggle('#vonly',()=>verifiedOnly=!verifiedOnly);
+toggle('#opennow',()=>openOnly=!openOnly);
+toggle('#savedonly',()=>savedOnly=!savedOnly);
 $('#radius').addEventListener('change',()=>center&&search(...center));
 
+// ---- Location and search ----
 function locate(){
-  if(!navigator.geolocation){status('Location isn’t available here — enter a postcode instead.');return}
+  if(!navigator.geolocation){status('Location isn’t available here — search a postcode instead.');return}
+  $('#start').hidden=true;
   status('Getting your location… (tap Allow if asked)');
   const ok=p=>search(p.coords.latitude,p.coords.longitude);
-  const fail=e=>status(e&&e.code===1
-    ?'<b>Location is blocked.</b> On iPhone: Settings → Privacy &amp; Security → Location Services → Safari Websites → While Using. Then reload this page. Or type a postcode above.'
-    :'<b>Couldn’t get your location.</b> Make sure Location Services is on, and that you opened this page in Safari or Chrome (not inside another app). Or type a postcode above.');
-  // Try a quick, low-accuracy fix first (works indoors), then fall back to GPS.
+  const fail=e=>{$('#start').hidden=false;status(e&&e.code===1
+    ?'<b>Location is blocked.</b> On iPhone: Settings → Privacy &amp; Security → Location Services → Safari Websites → While Using, then reload. Or search a postcode above.'
+    :'<b>Couldn’t get your location.</b> Check Location Services is on and that this page is open in Safari or Chrome. Or search a postcode above.')};
   navigator.geolocation.getCurrentPosition(ok,e=>{
     if(e.code===1)return fail(e);
     navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:true,timeout:20000,maximumAge:300000});
   },{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
 }
 $('#locate').addEventListener('click',locate);
-$('#vonly').addEventListener('click',e=>{verifiedOnly=!verifiedOnly;e.currentTarget.setAttribute('aria-pressed',verifiedOnly);if(center)render()});
+$('#start').addEventListener('click',locate);
 
 $('#where').addEventListener('submit',async e=>{
   e.preventDefault();const q=$('#q').value.trim();if(!q)return;
-  status('Looking up “'+esc(q)+'”…');
+  $('#q').blur();status('Looking up “'+esc(q)+'”…');
   try{
     const pc=q.replace(/\s+/g,'');
     if(/^[a-z]{1,2}\d[a-z\d]?\d[a-z]{2}$/i.test(pc)){
@@ -275,6 +431,10 @@ $('#where').addEventListener('submit',async e=>{
     status('Couldn’t find that place. Try a full postcode.');
   }catch(err){status('Lookup failed. Check your connection.')}
 });
+
+// ---- How we check page ----
+const route=()=>{$('#how').hidden=location.hash!=='#how'};
+addEventListener('hashchange',route);route();
 
 try{navigator.permissions?.query({name:'geolocation'}).then(s=>{if(s.state==='granted')locate()})}catch(e){}
 }
