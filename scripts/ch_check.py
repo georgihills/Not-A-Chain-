@@ -91,7 +91,9 @@ def check_name(v, query):
 
 
 places = json.load(open("data.json"))["places"]
-todo = [p for p in places if not p.get("b") and p["c"] <= 3 and p.get("p")]
+# All non-brand venues with a postcode. Sites no longer exclude a place (the app has a "3 or fewer sites" filter);
+# small places come first so they keep their head start.
+todo = [p for p in places if not p.get("b") and p.get("p")]
 try:
     cache = json.load(open("ch_results.json"))
 except FileNotFoundError:

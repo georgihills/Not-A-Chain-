@@ -72,6 +72,7 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:30px;backgroun
     <button class="chip" data-f="restaurant" aria-pressed="false">Food</button>
     <button class="chip" id="opennow" aria-pressed="false">Open now</button>
     <button class="chip" id="savedonly" aria-pressed="false">♥ Saved</button>
+    <button class="chip" id="smallonly" aria-pressed="false">≤3 sites</button>
     <select class="chip" id="radius" aria-label="Distance"><option value="500">500 m</option><option value="1000" selected>1 km</option><option value="2000">2 km</option></select>
   </div>
 </header>
@@ -166,9 +167,10 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:30px;backgroun
     <h2>How we check</h2>
     <p>Every place passes at least one of three checks. The badge tells you which.</p>
   </div>
-  <div class="lvl"><span class="badge b-v">✓ Verified</span><div><b>Checked by hand</b><span class="t">Founder, family or individually owned. 3 sites or fewer. No private equity or corporate majority. The source is linked on each place.</span></div></div>
+  <div class="lvl"><span class="badge b-v">✓ Verified</span><div><b>Checked by hand</b><span class="t">Founder, family or individually owned. No private equity or corporate majority. The source is linked on each place.</span></div></div>
   <div class="lvl"><span class="badge b-c">✓ Checked</span><div><b>Ownership checked</b><span class="t">Companies House shows the company behind it is owned by individuals, not a corporate group. Matched by name, postcode area and business type, and re-checked every 6 months.</span></div></div>
-  <div class="lvl"><span class="badge" style="background:#ece6e0;color:var(--ink)">Not a chain</span><div><b>3 sites or fewer</b><span class="t">Not a known brand, and no more than 3 places with its name across London. Ownership not yet confirmed. Shown when you switch off “✓ Verified”.</span></div></div>
+  <div class="lvl"><span class="badge" style="background:#ece6e0;color:var(--ink)">Not a chain</span><div><b>Not a known chain</b><span class="t">Not a known brand or group, and no more than 3 places with its name across London. Ownership not yet confirmed. Shown when you switch off “✓ Verified”.</span></div></div>
+  <div class="note"><b>Size doesn’t count against a place.</b><br>A group with more than 3 sites shows if it’s owned by people, not investors. Tap “≤3 sites” to see small places only.</div>
   <div class="note"><b>Spotted a chain?</b><br>Open the place and tap “Think this is a chain? Hide it”. It disappears on your phone.</div>
   <small>Map data © OpenStreetMap contributors. Ownership data from Companies House. Postcodes and registered names from the Food Standards Agency’s hygiene ratings. Walking times are estimates.</small>
 </div>
@@ -198,7 +200,7 @@ const map=L.map('map',{zoomControl:false,attributionControl:false}).setView([51.
 L.control.attribution({position:'topright',prefix:false}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const layer=L.layerGroup().addTo(map);
-let tempPin=null,meMarker=null,center=null,places=[],filter=null,markers={},verifiedOnly=true,openOnly=false,savedOnly=false,current=null;
+let tempPin=null,meMarker=null,center=null,places=[],filter=null,markers={},verifiedOnly=true,smallOnly=false,openOnly=false,savedOnly=false,current=null;
 
 // Hand-checked results (verified.json) and the Companies House strict check (ch.json).
 let V={venues:{},failed_names:{}},CH={venues:{}};
@@ -300,7 +302,7 @@ async function search(lat,lon){
         tags:{cuisine:q.u,opening_hours:q.h,website:q.w,'addr:street':q.s,'addr:postcode':q.p,'addr:city':q.z}}))
         .map(p=>(p.d=dist(center,p.ll),p)).filter(p=>p.d<=R);
       let chains=0;
-      places=all.filter(p=>{const chain=p.brand||isKnownChain(norm(p.name))||p.c>MAX_SITES;if(chain)chains++;return !chain}).sort((a,b)=>a.d-b.d);
+      places=all.filter(p=>{const chain=p.brand||isKnownChain(norm(p.name));if(chain)chains++;return !chain}).sort((a,b)=>a.d-b.d);
       places.chains=chains;render();return;
     }
     const data=await overpass(`[out:json][timeout:25];nwr["amenity"~"^(cafe|restaurant)$"]["name"](around:${R},${lat},${lon});out center tags;`,'json',20000);
@@ -313,7 +315,8 @@ async function search(lat,lon){
 }
 
 function visible(){
-  const base=places.filter(p=>!hidden.has(p.id)&&!failsCheck(p)&&(!filter||p.type===filter)&&(!openOnly||(openState(p)||{}).open)&&(!savedOnly||saved.has(p.id)));
+  const many=p=>(p.c||1)>MAX_SITES;
+  const base=places.filter(p=>!hidden.has(p.id)&&!failsCheck(p)&&!(many(p)&&(smallOnly||!isVerified(p)))&&(!filter||p.type===filter)&&(!openOnly||(openState(p)||{}).open)&&(!savedOnly||saved.has(p.id)));
   return{base,show:verifiedOnly?base.filter(isVerified):base};
 }
 
@@ -358,8 +361,8 @@ function openDetail(id,pan=true,check=false){
   const tq=encodeURIComponent(p.name+' '+(t['addr:postcode']||t['addr:city']||'London'));
   const why=v&&v.status==='pass'
     ?`<div class="why why-v"><b>Why it’s on Not A Chain</b>Checked by hand: ${esc(v.owner)}. ${esc(v.sites)} site${v.sites>1?'s':''}. Private equity: ${esc(v.pe)}.${v.note?' '+esc(v.note)+'.':''}<a href="${esc(v.source)}" target="_blank" rel="noopener">See the source →</a></div>`
-    :c?`<div class="why why-c"><b>Why it’s on Not A Chain</b>Companies House shows ${esc(c.co)} is owned by individuals, not a corporate group. No more than 3 places with this name in London.<a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(c.no)}" target="_blank" rel="noopener">View company record →</a></div>`
-    :`<div class="why why-n"><b>Not a chain</b>No more than 3 places with this name in London, and not a known brand. We haven’t confirmed who owns it yet.</div>`;
+    :c?`<div class="why why-c"><b>Why it’s on Not A Chain</b>Companies House shows ${esc(c.co)} is owned by individuals, not a corporate group.${(p.c||1)>MAX_SITES?` ${p.c} places with this name in London.`:''}<a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(c.no)}" target="_blank" rel="noopener">View company record →</a></div>`
+    :`<div class="why why-n"><b>Not a chain</b>Not a known brand or group. We haven’t confirmed who owns it yet.</div>`;
   const why2=check?scorecard(p):why;
   $('#detail').innerHTML=`
     <div class="dtop">
@@ -417,6 +420,7 @@ const toggle=(id,fn)=>$(id).addEventListener('click',e=>{const on=fn();e.current
 toggle('#vonly',()=>verifiedOnly=!verifiedOnly);
 toggle('#opennow',()=>openOnly=!openOnly);
 toggle('#savedonly',()=>savedOnly=!savedOnly);
+toggle('#smallonly',()=>smallOnly=!smallOnly);
 $('#radius').addEventListener('change',()=>center&&search(...center));
 
 // ---- Location and search ----
@@ -463,8 +467,8 @@ function scorecard(p){
   const row=(st,t,d)=>rows.push(`<li><span class="ic ${st}">${{ok:'✓',no:'✕',q:'?',warn:'!'}[st]}</span><span><b>${t}</b><span>${d}</span></span></li>`);
   // 1. Number of sites
   if(chain)row('no','Chain','A known brand or group with more than 3 sites.');
-  else if(p.c>MAX_SITES)row('no',`${p.c} sites`,`${p.c} places with this name in London. Our limit is 3.`);
-  else if(v&&v.sites)row(v.sites<=MAX_SITES?'ok':'no',`${v.sites} site${v.sites>1?'s':''}`,'Checked by hand.');
+  else if(p.c>MAX_SITES)row('warn',`${p.c} sites in London`,'Size doesn’t rule it out. It won’t show when “≤3 sites” is on.');
+  else if(v&&v.sites)row(v.sites<=MAX_SITES?'ok':'warn',`${v.sites} site${v.sites>1?'s':''}`,'Checked by hand.');
   else row('ok',`${p.c||1} site${(p.c||1)>1?'s':''} in London`,'Counted from OpenStreetMap. Sites outside London aren’t counted.');
   // 2. Privately owned
   let own='q';
@@ -480,11 +484,11 @@ function scorecard(p){
   // 4 & 5
   row('q','Ethical / fair trade','Not checked. There’s no reliable public register for cafés and restaurants.');
   row('q','Carbon footprint','Not checked. Small businesses don’t have to report it.');
-  const bad=chain||p.c>MAX_SITES||own==='no'||(v&&v.sites>MAX_SITES);
+  const bad=chain||own==='no';
   const vd=bad?['vd-no','Doesn’t fit Not A Chain',chain?'It’s a chain.':'It fails one of our rules below.']
-    :own==='ok'?['vd-ok','Fits Not A Chain','3 or fewer sites and owned by people, not a group.']
+    :own==='ok'?['vd-ok','Fits Not A Chain','Owned by people, not a group or investor.']
     :own==='warn'?['vd-mid','Probably fits — check the owner','Not a chain, but a company controls it.']
-    :['vd-mid','Not a chain — ownership unconfirmed','Passes the sites rule. We couldn’t confirm who owns it.'];
+    :['vd-mid','Ownership unconfirmed','Not a known chain, but we couldn’t confirm who owns it.'];
   return `<div class="verdict ${vd[0]}"><b>${vd[1]}</b>${vd[2]}</div><ul class="score">${rows.join('')}</ul>`;
 }
 async function checkPlace(p){
