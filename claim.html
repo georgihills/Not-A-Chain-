@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claim your venue · Not A Chain</title>
+<meta name="theme-color" content="#e63b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#e63b2e;--ink:#151312;--mute:#5e5751;--line:#e6dfd8;--soft:#f3eee9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 Archivo,system-ui,sans-serif;color:var(--ink);background:#efe9e1}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 26px}
+.hero a.back{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.18);margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.15}
+.hero p{margin:0;opacity:.95}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(21,19,18,.06)}
+.card h2{margin:0 0 10px;font-size:18px}
+ol.how{margin:0;padding-left:20px}ol.how li{margin:4px 0}
+label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.radios label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}
+.radios input,.check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--red)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin-top:16px}
+.hint{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:15px;width:100%;cursor:pointer;margin-top:10px}
+.primary{background:var(--red);color:#fff}
+.primary:disabled{background:#cfc6be;cursor:not-allowed}
+.ghost{background:var(--soft);color:var(--ink)}
+.note{background:#fff4e0;color:#7a4a00;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.done{background:#e6f4ea;color:#14532d;border-radius:14px;padding:14px;font-size:15px}
+small.foot{display:block;color:var(--mute);font-size:12.5px;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="./" aria-label="Back to the map"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <h1>Claim your venue</h1>
+  <p>Own an independent café or restaurant? Get a <b>✓ Owner verified</b> badge on Not A Chain. It’s free.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li>Fill in the form below. It takes about 2 minutes.</li>
+      <li>Your email app opens with the claim filled in. Attach your evidence and send it.</li>
+      <li>We check it, usually within a week, and add the badge.</li>
+    </ol>
+  </section>
+
+  <form class="card" id="claim" novalidate>
+    <h2>Your venue</h2>
+    <label for="venue">Venue name</label>
+    <input type="text" id="venue" name="venue" required autocomplete="organization">
+    <label for="addr">Address and postcode</label>
+    <input type="text" id="addr" name="addr" required autocomplete="street-address">
+    <label for="sites">How many sites does the business have? <small>(anywhere, not just London)</small></label>
+    <input type="number" id="sites" name="sites" min="1" inputmode="numeric" required>
+
+    <h2 style="margin-top:22px">Ownership</h2>
+    <div class="radios" role="radiogroup" aria-label="How is the business set up?">
+      <label><input type="radio" name="form" value="Limited company" required> Limited company</label>
+      <label><input type="radio" name="form" value="Sole trader"> Sole trader</label>
+      <label><input type="radio" name="form" value="Partnership"> Partnership</label>
+      <label><input type="radio" name="form" value="Other"> Other</label>
+    </div>
+    <div id="ltd" hidden>
+      <label for="cono">Companies House number <small>(8 characters, e.g. 14597070)</small></label>
+      <input type="text" id="cono" name="cono" maxlength="10" autocapitalize="characters">
+    </div>
+    <label for="investors">Does an investor, fund or larger company own any part of the business?</label>
+    <select id="investors" name="investors" required>
+      <option value="">Choose…</option>
+      <option>No — owned by the founders, family or staff</option>
+      <option>Yes — a minority stake (under 50%)</option>
+      <option>Yes — a majority stake (50% or more)</option>
+    </select>
+
+    <h2 style="margin-top:22px">Optional</h2>
+    <label for="ethics">Fair trade, B Corp or other certifications <small>(optional)</small></label>
+    <textarea id="ethics" name="ethics" placeholder="e.g. Fairtrade coffee, B Corp certified, Food Made Good 2 stars"></textarea>
+
+    <h2 style="margin-top:22px">About you</h2>
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" required autocomplete="name">
+    <label for="role">Your role</label>
+    <input type="text" id="role" name="role" required placeholder="e.g. Owner, co-founder, director">
+
+    <label class="check"><input type="checkbox" id="evidence" required> <span>I’ll attach evidence to the email, such as a business rates bill, HMRC letter, utility bill or premises licence in the business’s name.</span></label>
+    <label class="check"><input type="checkbox" id="consent" required> <span>I own or run this business, and I agree that Not A Chain keeps this claim to check it. We don’t publish your name or contact details.</span></label>
+
+    <p class="note" id="soon" hidden>Claims open soon. You can copy your claim now and send it once they’re open.</p>
+    <button class="primary" id="send" type="submit">Open my email to send the claim</button>
+    <button class="ghost" id="copy" type="button">Copy the claim instead</button>
+    <p class="hint" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <small class="foot">The badge means the owner has shown us evidence of independent ownership. We may remove it if that changes. Data on Not A Chain comes from OpenStreetMap, Companies House and the Food Standards Agency.</small>
+</main>
+<script>
+{
+// Set this to the inbox that receives claims. Leave empty to keep sending switched off.
+const CLAIM_EMAIL='';
+
+const $=s=>document.querySelector(s), f=$('#claim');
+const q=new URLSearchParams(location.search);
+if(q.get('name'))$('#venue').value=q.get('name');
+if(q.get('addr'))$('#addr').value=q.get('addr');
+const venueId=q.get('id')||'';
+if(!CLAIM_EMAIL){$('#soon').hidden=false;$('#send').disabled=true}
+f.addEventListener('change',()=>{$('#ltd').hidden=(f.form.value!=='Limited company')});
+
+function text(){
+  const v=id=>$(id).value.trim();
+  return [
+    'Not A Chain venue claim','',
+    'Venue: '+v('#venue'),
+    'Address: '+v('#addr'),
+    'App ID: '+(venueId||'not given'),
+    'Sites: '+v('#sites'),
+    'Business type: '+(f.form.value||''),
+    ...(f.form.value==='Limited company'?['Companies House number: '+v('#cono').toUpperCase()]:[]),
+    'Investors: '+v('#investors'),
+    'Certifications: '+(v('#ethics')||'none given'),
+    '',
+    'Name: '+v('#name'),
+    'Role: '+v('#role'),
+    '',
+    'Evidence attached: (please attach before sending)'
+  ].join('\n');
+}
+function valid(){
+  for(const el of f.querySelectorAll('[required]')){
+    const ok=el.type==='radio'?!!f.form.value:el.type==='checkbox'?el.checked:!!el.value.trim();
+    if(!ok){$('#msg').textContent='Please fill in every required field and tick both boxes.';(el.type==='radio'?f.querySelector('[name=form]'):el).focus();return false}
+  }
+  if(f.form.value==='Limited company'&&!/^[A-Z0-9]{8}$/i.test($('#cono').value.trim())){$('#msg').textContent='The Companies House number should be 8 characters.';$('#cono').focus();return false}
+  return true;
+}
+f.addEventListener('submit',e=>{
+  e.preventDefault();if(!valid()||!CLAIM_EMAIL)return;
+  location.href='mailto:'+CLAIM_EMAIL+'?subject='+encodeURIComponent('Venue claim: '+$('#venue').value.trim())+'&body='+encodeURIComponent(text());
+  $('#msg').textContent='Your email app should open now. Attach your evidence, then send.';
+});
+$('#copy').addEventListener('click',async()=>{
+  if(!valid())return;
+  try{await navigator.clipboard.writeText(text());$('#msg').textContent='Claim copied.'}catch(e){$('#msg').textContent='Couldn’t copy on this device.'}
+});
+}
+</script>
+</body>
+</html>

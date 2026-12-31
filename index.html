@@ -171,6 +171,7 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:30px;backgroun
   <div class="lvl"><span class="badge b-c">✓ Checked</span><div><b>Ownership checked</b><span class="t">Companies House shows the company behind it is owned by individuals, not a corporate group or fund. A founder’s own holding company counts as individuals. Matched by name and postcode, or by a similar name registered at the same postcode, and re-checked every 6 months.</span></div></div>
   <div class="lvl"><span class="badge" style="background:#ece6e0;color:var(--ink)">Not a chain</span><div><b>Not a known chain</b><span class="t">Not a known brand or group,  Ownership not yet confirmed. Shown when you switch off “✓ Verified”.</span></div></div>
   <div class="note"><b>Size doesn’t count against a place.</b><br>A group with more than 3 sites shows if it’s owned by people, not investors. Tap “≤3 sites” to see small places only.</div>
+  <div class="note"><b>Own an independent?</b><br><a href="claim.html">Claim your venue</a> to get a ✓ Owner verified badge. It’s free.</div>
   <div class="note"><b>Spotted a chain?</b><br>Open the place and tap “Think this is a chain? Hide it”. It disappears on your phone.</div>
   <small>Map data © OpenStreetMap contributors. Ownership data from Companies House. Postcodes and registered names from the Food Standards Agency’s hygiene ratings. Walking times are estimates.</small>
 </div>
@@ -210,7 +211,7 @@ const vOf=p=>V.venues[p.id];
 const chOf=p=>CH.venues[p.id];
 const isVerified=p=>(vOf(p)&&vOf(p).status==='pass')||!!chOf(p);
 const failsCheck=p=>(vOf(p)&&vOf(p).status==='fail')||!!V.failed_names[p.name.toLowerCase()];
-const badge=p=>vOf(p)&&vOf(p).status==='pass'?'<span class="badge b-v">✓ Verified</span>':chOf(p)?'<span class="badge b-c">✓ Checked</span>':'';
+const badge=p=>vOf(p)&&vOf(p).status==='pass'?`<span class="badge b-v">✓ ${vOf(p).by==='owner'?'Owner verified':'Verified'}</span>`:chOf(p)?'<span class="badge b-c">✓ Checked</span>':'';
 
 const status=t=>$('#status').innerHTML=t;
 const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -386,6 +387,7 @@ function openDetail(id,pan=true,check=false){
       <a href="https://www.tripadvisor.co.uk/Search?q=${tq}" target="_blank" rel="noopener">Tripadvisor<span aria-hidden="true">↗</span></a>
       ${web?`<a href="${esc(web)}" target="_blank" rel="noopener">Website<span aria-hidden="true">↗</span></a>`:''}
     </div>
+    <a class="report" style="display:block;text-align:center;color:var(--red);font-weight:600;font-size:14px" href="claim.html?id=${encodeURIComponent(p.id)}&name=${encodeURIComponent(p.name)}&addr=${encodeURIComponent(where)}">Own this place? Claim it</a>
     ${check?'':'<button class="report" id="report">Think this is a chain? Hide it</button>'}`;
   $('#listview').hidden=true;$('#detail').hidden=false;$('#scroll').scrollTop=0;
   setSheet('det');
