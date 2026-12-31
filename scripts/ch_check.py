@@ -88,7 +88,7 @@ def check_postcode(v):
         addr = c.get("registered_office_address") or {}
         if re.sub(r"\s+", " ", (addr.get("postal_code") or "").upper()) != pc:
             continue
-        s = max(similarity(v["n"], c.get("company_name", "")), similarity(v.get("f") or "", c.get("company_name", "")))
+        s = similarity(v["n"], c.get("company_name", ""))  # venue name only: hygiene-register names are sometimes a neighbour's
         if s >= 0.8 and (best is None or s > best[0]):
             best = (s, c)
     if not best:

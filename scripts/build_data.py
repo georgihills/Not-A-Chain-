@@ -149,7 +149,7 @@ try:
 except Exception as e:
     print(f"FHRS step skipped: {e}", file=sys.stderr)
 
-# ---- UK-wide site count: how many hygiene-registered premises trade under the same name across the UK ----
+# ---- UK-wide count of premises sharing the name (informational only: common names collide, so the app doesn't use it) ----
 def fhrs_uk_names():
     names = []
     for btype in (1, 7844):

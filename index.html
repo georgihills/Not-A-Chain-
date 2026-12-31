@@ -298,7 +298,7 @@ async function search(lat,lon){
   try{
     const ds=await loadData();
     if(ds&&inBox(ds.bbox,lat,lon)){
-      const all=ds.places.map(q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:Math.max(q.c,q.uk||0),lc:q.c,uk:q.uk,brand:q.b,
+      const all=ds.places.map(q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:q.c,brand:q.b,
         tags:{cuisine:q.u,opening_hours:q.h,website:q.w,'addr:street':q.s,'addr:postcode':q.p,'addr:city':q.z}}))
         .map(p=>(p.d=dist(center,p.ll),p)).filter(p=>p.d<=R);
       let chains=0;
@@ -458,7 +458,7 @@ $('#where').addEventListener('submit',async e=>{
 // ---- Check a place by name ----
 let CHRp=null,CHRES={};
 const loadCHR=()=>CHRp||(CHRp=fetch('ch_results.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>CHRES=d||{}).catch(()=>{}));
-const toPlace=q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:Math.max(q.c,q.uk||0),lc:q.c,uk:q.uk,brand:q.b,
+const toPlace=q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:q.c,brand:q.b,
   tags:{cuisine:q.u,opening_hours:q.h,website:q.w,'addr:street':q.s,'addr:postcode':q.p,'addr:city':q.z},f:q.f});
 function scorecard(p){
   const v=vOf(p),r=CHRES[p.id],n=norm(p.name);
