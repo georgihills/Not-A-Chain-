@@ -30,7 +30,9 @@ def get(path, **params):
                 time.sleep(0.52)  # ~575 requests per 5 minutes, under the 600 limit
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            if e.code in (400, 404, 416):
+                if e.code != 404:
+                    print(f"HTTP {e.code} for {path}", flush=True)
                 time.sleep(0.52); return None
             if e.code == 401:
                 sys.exit("Companies House rejected the API key (401)")
@@ -76,8 +78,13 @@ def similarity(a, b):
     return difflib.SequenceMatcher(None, a, b).ratio()
 
 
+POSTCODE_SEARCH = True
+
+
 def check_postcode(v):
     """Food companies registered at the venue's exact postcode; accept the one whose name is close to the venue's."""
+    if not POSTCODE_SEARCH:
+        return {"r": "nomatch"}
     pc = re.sub(r"\s+", " ", (v.get("p") or "").upper().strip())
     if not re.match(r"^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$", pc):
         return {"r": "nomatch"}
@@ -190,7 +197,11 @@ def save_and_publish(msg):
     if os.environ.get("GITHUB_ACTIONS"):
         subprocess.run("git add ch_results.json ch.json && (git diff --cached --quiet || git commit -qm '%s') && git pull -q --rebase && git push -q" % msg, shell=True)
     return len(checked)
-print(f"{len(todo)} eligible venues, {len(pending)} still to check")
+print(f"{len(todo)} eligible venues, {len(pending)} still to check", flush=True)
+t0 = time.time()
+probe = get("/advanced-search/companies", location="W1D 3DY", company_status="active", sic_codes=sorted(FOOD_SIC), size=50)
+print(f"Postcode search probe: {'ok, ' + str(len(probe.get('items', []))) + ' companies' if probe else 'FAILED - postcode search off this run'} ({time.time()-t0:.1f}s)", flush=True)
+POSTCODE_SEARCH = bool(probe)
 
 done = 0
 for v in pending:
@@ -201,6 +212,8 @@ for v in pending:
     r["v"] = VERSION
     cache[v["i"]] = r
     done += 1
+    if done % 50 == 0:
+        print(f"{done} done, {time.time()-t0:.0f}s", flush=True)
     if done % 300 == 0:
         print(f"{done} checked this run; {save_and_publish('Ownership check progress')} ownership-checked so far")
 
