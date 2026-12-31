@@ -149,6 +149,39 @@ try:
 except Exception as e:
     print(f"FHRS step skipped: {e}", file=sys.stderr)
 
+# ---- UK-wide site count: how many hygiene-registered premises trade under the same name across the UK ----
+def fhrs_uk_names():
+    names = []
+    for btype in (1, 7844):
+        page, total = 1, 1
+        while page <= total:
+            d = fhrs(f"/Establishments?businessTypeId={btype}&pageSize=5000&pageNumber={page}")
+            if not d:
+                raise RuntimeError(f"UK page {page} for type {btype} failed")
+            names += [e.get("BusinessName") or "" for e in d.get("establishments", [])]
+            total = (d.get("meta") or {}).get("totalPages", 1)
+            page += 1
+    return names
+
+
+try:
+    t0 = time.time()
+    ukc = {}
+    for n in fhrs_uk_names():
+        k = norm(n)
+        if len(k) >= 4:
+            ukc[k] = ukc.get(k, 0) + 1
+    set_n = 0
+    for p in out:
+        keys = [norm(p["n"])] + ([norm(p["f"])] if p.get("f") else [])
+        n = max([ukc.get(k, 0) for k in keys if len(k) >= 4] or [0])
+        if n:
+            p["uk"] = n; set_n += 1
+    print(f"UK counts: {len(ukc)} names from FHRS in {time.time()-t0:.0f}s; set on {set_n} places; "
+          f"{sum(1 for p in out if p.get('uk', 0) > 3 and p['c'] <= 3)} places look small in London but have 4+ UK sites")
+except Exception as e:
+    print(f"UK count step skipped: {e}", file=sys.stderr)
+
 with open("data.json", "w", encoding="utf-8") as f:
     json.dump({"updated": time.strftime("%Y-%m-%d"), "bbox": BBOX, "places": out}, f, ensure_ascii=False, separators=(",", ":"))
 print(f"Wrote {len(out)} places")

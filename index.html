@@ -168,8 +168,8 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:30px;backgroun
     <p>Every place passes at least one of three checks. The badge tells you which.</p>
   </div>
   <div class="lvl"><span class="badge b-v">✓ Verified</span><div><b>Checked by hand</b><span class="t">Founder, family or individually owned. No private equity or corporate majority. The source is linked on each place.</span></div></div>
-  <div class="lvl"><span class="badge b-c">✓ Checked</span><div><b>Ownership checked</b><span class="t">Companies House shows the company behind it is owned by individuals, not a corporate group. Matched by name, postcode area and business type, and re-checked every 6 months.</span></div></div>
-  <div class="lvl"><span class="badge" style="background:#ece6e0;color:var(--ink)">Not a chain</span><div><b>Not a known chain</b><span class="t">Not a known brand or group, and no more than 3 places with its name across London. Ownership not yet confirmed. Shown when you switch off “✓ Verified”.</span></div></div>
+  <div class="lvl"><span class="badge b-c">✓ Checked</span><div><b>Ownership checked</b><span class="t">Companies House shows the company behind it is owned by individuals, not a corporate group or fund. A founder’s own holding company counts as individuals. Matched by name and postcode, or by a similar name registered at the same postcode, and re-checked every 6 months.</span></div></div>
+  <div class="lvl"><span class="badge" style="background:#ece6e0;color:var(--ink)">Not a chain</span><div><b>Not a known chain</b><span class="t">Not a known brand or group,  Ownership not yet confirmed. Shown when you switch off “✓ Verified”.</span></div></div>
   <div class="note"><b>Size doesn’t count against a place.</b><br>A group with more than 3 sites shows if it’s owned by people, not investors. Tap “≤3 sites” to see small places only.</div>
   <div class="note"><b>Spotted a chain?</b><br>Open the place and tap “Think this is a chain? Hide it”. It disappears on your phone.</div>
   <small>Map data © OpenStreetMap contributors. Ownership data from Companies House. Postcodes and registered names from the Food Standards Agency’s hygiene ratings. Walking times are estimates.</small>
@@ -298,7 +298,7 @@ async function search(lat,lon){
   try{
     const ds=await loadData();
     if(ds&&inBox(ds.bbox,lat,lon)){
-      const all=ds.places.map(q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:q.c,brand:q.b,
+      const all=ds.places.map(q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:Math.max(q.c,q.uk||0),lc:q.c,uk:q.uk,brand:q.b,
         tags:{cuisine:q.u,opening_hours:q.h,website:q.w,'addr:street':q.s,'addr:postcode':q.p,'addr:city':q.z}}))
         .map(p=>(p.d=dist(center,p.ll),p)).filter(p=>p.d<=R);
       let chains=0;
@@ -361,7 +361,7 @@ function openDetail(id,pan=true,check=false){
   const tq=encodeURIComponent(p.name+' '+(t['addr:postcode']||t['addr:city']||'London'));
   const why=v&&v.status==='pass'
     ?`<div class="why why-v"><b>Why it’s on Not A Chain</b>Checked by hand: ${esc(v.owner)}. ${esc(v.sites)} site${v.sites>1?'s':''}. Private equity: ${esc(v.pe)}.${v.note?' '+esc(v.note)+'.':''}<a href="${esc(v.source)}" target="_blank" rel="noopener">See the source →</a></div>`
-    :c?`<div class="why why-c"><b>Why it’s on Not A Chain</b>Companies House shows ${esc(c.co)} is owned by individuals, not a corporate group.${(p.c||1)>MAX_SITES?` ${p.c} places with this name in London.`:''}<a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(c.no)}" target="_blank" rel="noopener">View company record →</a></div>`
+    :c?`<div class="why why-c"><b>Why it’s on Not A Chain</b>Companies House shows ${esc(c.co)} is owned by individuals${c.holding?' (through their holding company)':''}, not a corporate group.${(p.c||1)>MAX_SITES?` ${p.c} sites with this name.`:''}<a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(c.no)}" target="_blank" rel="noopener">View company record →</a></div>`
     :`<div class="why why-n"><b>Not a chain</b>Not a known brand or group. We haven’t confirmed who owns it yet.</div>`;
   const why2=check?scorecard(p):why;
   $('#detail').innerHTML=`
@@ -458,7 +458,7 @@ $('#where').addEventListener('submit',async e=>{
 // ---- Check a place by name ----
 let CHRp=null,CHRES={};
 const loadCHR=()=>CHRp||(CHRp=fetch('ch_results.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>CHRES=d||{}).catch(()=>{}));
-const toPlace=q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:q.c,brand:q.b,
+const toPlace=q=>({id:q.i,name:q.n,type:q.t,ll:[q.y,q.x],c:Math.max(q.c,q.uk||0),lc:q.c,uk:q.uk,brand:q.b,
   tags:{cuisine:q.u,opening_hours:q.h,website:q.w,'addr:street':q.s,'addr:postcode':q.p,'addr:city':q.z},f:q.f});
 function scorecard(p){
   const v=vOf(p),r=CHRES[p.id],n=norm(p.name);
@@ -467,15 +467,15 @@ function scorecard(p){
   const row=(st,t,d)=>rows.push(`<li><span class="ic ${st}">${{ok:'✓',no:'✕',q:'?',warn:'!'}[st]}</span><span><b>${t}</b><span>${d}</span></span></li>`);
   // 1. Number of sites
   if(chain)row('no','Chain','A known brand or group with more than 3 sites.');
-  else if(p.c>MAX_SITES)row('warn',`${p.c} sites in London`,'Size doesn’t rule it out. It won’t show when “≤3 sites” is on.');
+  else if(p.c>MAX_SITES)row('warn',`${p.c} sites`,`${p.uk?`${p.uk} hygiene-registered premises with this name across the UK. `:''}Size doesn’t rule it out. It won’t show when “≤3 sites” is on.`);
   else if(v&&v.sites)row(v.sites<=MAX_SITES?'ok':'warn',`${v.sites} site${v.sites>1?'s':''}`,'Checked by hand.');
-  else row('ok',`${p.c||1} site${(p.c||1)>1?'s':''} in London`,'Counted from OpenStreetMap. Sites outside London aren’t counted.');
+  else row('ok',`${p.c||1} site${(p.c||1)>1?'s':''}`,p.uk?'Counted across the UK from the food hygiene register.':'Counted in London from OpenStreetMap.');
   // 2. Privately owned
   let own='q';
   if(v&&v.status==='pass'){own='ok';row('ok','Privately owned',esc(v.owner)+`. <a href="${esc(v.source)}" target="_blank" rel="noopener">Source</a>`)}
   else if(v&&v.status==='fail'){own='no';row('no','Not independent',esc(v.note||v.owner||''))}
-  else if(r&&r.r==='checked'){own='ok';row('ok','Owned by people, not a group',`Companies House: ${esc(r.co)}. <a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(r.no)}" target="_blank" rel="noopener">Record</a>`)}
-  else if(r&&r.r==='corporate'){own='warn';row('warn','Controlled by a company',`Companies House: ${esc(r.co)} is controlled by another company. That can be a group or investor, or just the founder’s holding company. <a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(r.no)}/persons-with-significant-control" target="_blank" rel="noopener">See who</a>`)}
+  else if(r&&r.r==='checked'){own='ok';row('ok','Owned by people, not a group',`Companies House: ${esc(r.co)}${r.holding?`, owned through ${esc(r.holding)}, which individuals own`:''}${r.via==='postcode'?' (matched by registered postcode)':''}. <a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(r.no)}" target="_blank" rel="noopener">Record</a>`)}
+  else if(r&&r.r==='corporate'){own=r.parent?'no':'warn';row(r.parent?'no':'warn','Controlled by a company',`Companies House: ${esc(r.co)} is controlled by ${r.parent?esc(r.parent):'another company'}${r.parent?', which isn’t owned by individuals (a group, fund or overseas company)':''}. <a href="https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(r.no)}/persons-with-significant-control" target="_blank" rel="noopener">See who</a>`)}
   else row('q','Ownership not confirmed',(r?'No company with this name found at this postcode.':'Not checked yet.')+` <a href="https://find-and-update.company-information.service.gov.uk/search/companies?q=${encodeURIComponent(p.f||p.name)}" target="_blank" rel="noopener">Search Companies House</a>`);
   // 3. Private equity
   if(v&&v.pe)row(/^no/i.test(v.pe)?'ok':'no','Private equity',esc(v.pe));

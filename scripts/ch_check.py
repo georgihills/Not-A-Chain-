@@ -11,7 +11,7 @@ The app reads ch.json (checked venues only). Owner names are not published in th
 
 Env: CH_API_KEY. Optional: MAX_MINUTES (default 300).
 """
-import base64, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import base64, difflib, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 FOOD_SIC = {"56101", "56102", "56103", "56210", "56290", "56301", "56302", "10710"}
 KEY = os.environ.get("CH_API_KEY") or sys.exit("CH_API_KEY not set")
@@ -22,7 +22,7 @@ RECHECK_DAYS = 180
 
 
 def get(path, **params):
-    url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
+    url = API + path + ("?" + urllib.parse.urlencode(params, doseq=True) if params else "")
     for _ in range(5):
         try:
             req = urllib.request.Request(url, headers={"Authorization": AUTH})
@@ -52,7 +52,8 @@ def outward(pc):
     return re.sub(r"\s+", " ", (pc or "").upper().strip()).split(" ")[0]
 
 
-VERSION = 2  # v2: postcodes and registered names from the Food Hygiene Rating data
+VERSION = 3  # v2: names from the Food Hygiene Rating data. v3: postcode search and following corporate owners
+FUND_WORDS = re.compile(r"\b(capital|partners|ventures|fund|equity|investments?|private|lp|llp|holdings? plc|plc|group)\b", re.I)
 
 
 def check(v):
@@ -61,6 +62,84 @@ def check(v):
         r = check_name(v, v["f"])  # registered business name from the food hygiene register
         if r["r"] != "nomatch":
             r["via"] = "fhrs"
+    if r["r"] == "nomatch":
+        r = check_postcode(v)
+    return r
+
+
+def similarity(a, b):
+    a, b = norm(a), norm(b)
+    if len(a) < 3 or len(b) < 3:
+        return 0
+    if a == b or (min(len(a), len(b)) >= 5 and (a in b or b in a)):
+        return 1
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+
+def check_postcode(v):
+    """Food companies registered at the venue's exact postcode; accept the one whose name is close to the venue's."""
+    pc = re.sub(r"\s+", " ", (v.get("p") or "").upper().strip())
+    if not re.match(r"^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$", pc):
+        return {"r": "nomatch"}
+    res = get("/advanced-search/companies", location=pc, company_status="active",
+              sic_codes=sorted(FOOD_SIC), size=50) or {}
+    best = None
+    for c in res.get("items", []):
+        addr = c.get("registered_office_address") or {}
+        if re.sub(r"\s+", " ", (addr.get("postal_code") or "").upper()) != pc:
+            continue
+        s = max(similarity(v["n"], c.get("company_name", "")), similarity(v.get("f") or "", c.get("company_name", "")))
+        if s >= 0.8 and (best is None or s > best[0]):
+            best = (s, c)
+    if not best:
+        return {"r": "nomatch"}
+    c = best[1]
+    r = owners(c["company_number"], c.get("company_name"), c.get("date_of_creation"))
+    if r:
+        r["via"] = "postcode"
+        return r
+    return {"r": "nomatch"}
+
+
+def parent_status(psc_item, depth=0):
+    """Follow a corporate owner. Returns 'people' if it is ultimately owned by individuals, else 'corporate'."""
+    name = psc_item.get("name", "")
+    if FUND_WORDS.search(name):
+        return "corporate", name
+    reg = ((psc_item.get("identification") or {}).get("registration_number") or "").strip().upper()
+    place = ((psc_item.get("identification") or {}).get("country_registered") or "").lower()
+    if not reg or (place and not any(w in place for w in ("england", "wales", "united kingdom", "uk", "scotland", "great britain"))):
+        return "corporate", name
+    reg = reg.zfill(8) if reg.isdigit() else reg
+    psc = get(f"/company/{reg}/persons-with-significant-control", items_per_page=50) or {}
+    active = [p for p in psc.get("items", []) if not p.get("ceased_on")]
+    if not active:
+        return "corporate", name
+    for p in active:
+        if "individual" in p.get("kind", ""):
+            continue
+        if depth >= 1:
+            return "corporate", name
+        st, _ = parent_status(p, depth + 1)
+        if st != "people":
+            return "corporate", name
+    return "people", name
+
+
+def owners(number, title, since=None):
+    psc = get(f"/company/{number}/persons-with-significant-control", items_per_page=50) or {}
+    active = [p for p in psc.get("items", []) if not p.get("ceased_on")]
+    if not active:
+        return None
+    corporate = [p for p in active if "individual" not in p.get("kind", "")]
+    r = {"r": "checked", "co": title, "no": number, "owners": len(active), "since": since}
+    if corporate:
+        parents = [parent_status(p) for p in corporate]
+        if all(st == "people" for st, _ in parents):
+            r["holding"] = parents[0][1]  # founder's holding company, owned by individuals
+        else:
+            r["r"] = "corporate"
+            r["parent"] = next(n for st, n in parents if st != "people")
     return r
 
 
@@ -80,13 +159,9 @@ def check_name(v, query):
         prof = get(f"/company/{c['company_number']}") or {}
         if not set(prof.get("sic_codes", [])) & FOOD_SIC:
             continue
-        psc = get(f"/company/{c['company_number']}/persons-with-significant-control", items_per_page=50) or {}
-        active = [p for p in psc.get("items", []) if not p.get("ceased_on")]
-        if not active:
-            continue
-        corporate = [p for p in active if "individual" not in p.get("kind", "")]
-        return {"r": "corporate" if corporate else "checked", "co": c.get("title"), "no": c["company_number"],
-                "owners": len(active), "since": prof.get("date_of_creation")}
+        r = owners(c["company_number"], c.get("title"), prof.get("date_of_creation"))
+        if r:
+            return r
     return {"r": "nomatch"}
 
 
@@ -101,15 +176,16 @@ except FileNotFoundError:
 today = time.strftime("%Y-%m-%d")
 cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - RECHECK_DAYS * 86400))
 pending = [p for p in todo if p["i"] not in cache or cache[p["i"]].get("d", "") < cutoff
-           or (cache[p["i"]]["r"] == "nomatch" and cache[p["i"]].get("v", 1) < VERSION and p.get("f"))]
+           or (cache[p["i"]]["r"] in ("nomatch", "corporate") and cache[p["i"]].get("v", 1) < VERSION)]
 # Central London first (Tottenham Court Road), working outwards.
 C = (51.5163, -0.1310)
-pending.sort(key=lambda p: (p["y"] - C[0]) ** 2 + ((p["x"] - C[1]) * math.cos(math.radians(51.5))) ** 2)
+pending.sort(key=lambda p: (p["c"] > 3, p["i"] in cache) + ((p["y"] - C[0]) ** 2 + ((p["x"] - C[1]) * math.cos(math.radians(51.5))) ** 2,))
 
 
 def save_and_publish(msg):
     json.dump(cache, open("ch_results.json", "w"), separators=(",", ":"))
-    checked = {k: {"co": r["co"], "no": r["no"], "since": r.get("since")} for k, r in cache.items() if r["r"] == "checked"}
+    checked = {k: {"co": r["co"], "no": r["no"], "since": r.get("since"), **({"via": r["via"]} if r.get("via") else {}),
+                   **({"holding": r["holding"]} if r.get("holding") else {})} for k, r in cache.items() if r["r"] == "checked"}
     json.dump({"updated": today, "venues": checked}, open("ch.json", "w"), separators=(",", ":"), ensure_ascii=False)
     if os.environ.get("GITHUB_ACTIONS"):
         subprocess.run("git add ch_results.json ch.json && (git diff --cached --quiet || git commit -qm '%s') && git pull -q --rebase && git push -q" % msg, shell=True)
