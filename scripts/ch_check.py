@@ -214,7 +214,7 @@ for v in pending:
     done += 1
     if done % 50 == 0:
         print(f"{done} done, {time.time()-t0:.0f}s", flush=True)
-    if done % 300 == 0:
+    if done % 100 == 0:
         print(f"{done} checked this run; {save_and_publish('Ownership check progress')} ownership-checked so far")
 
 n_checked = save_and_publish("Ownership check batch")
